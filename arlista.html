@@ -437,10 +437,16 @@
           <ul class="nav-list">
             <li><a href="szolgaltatasok.html">Szolgáltatások</a></li>
             <li><a href="arlista.html" aria-current="page">Árlista</a></li>
-            <li><a href="index.html#rolunk">Rólunk</a></li>
-            <li><a href="index.html#termekeink">Termékeink</a></li>
+            <li><a href="index.html#rolunk">Rólam</a></li>
+            <li class="has-dropdown">
+              <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="products-menu">Termékek</button>
+              <ul class="dropdown" id="products-menu">
+                <li><a href="mei.html">MEI</a></li>
+                <li><a href="gms.html">GMS</a></li>
+              </ul>
+            </li>
             <li><a href="index.html#galeria">Galéria</a></li>
-            <li><a href="index.html#kapcsolat">Kapcsolat</a></li>
+            <li><a href="kapcsolat.html">Kapcsolat</a></li>
           </ul>
         </nav>
       </div>
@@ -610,7 +616,7 @@
           </p>
           <div class="cta-actions">
             <a class="btn" href="szolgaltatasok.html">Szolgáltatások</a>
-            <a class="btn" href="tel:+36000000000">Időpontfoglalás telefonon</a>
+            <a class="btn" href="tel:+36702359765">Időpontfoglalás telefonon</a>
           </div>
         </div>
       </section>
@@ -663,5 +669,7 @@
           });
       })();
     </script>
+  <script src="js/nav-dropdown.js" defer></script>
+  <script src="js/cookie-consent.js" defer></script>
   </body>
 </html>

@@ -96,10 +96,16 @@
         <ul class="nav-list">
           <li><a href="szolgaltatasok.html">Szolgáltatások</a></li>
           <li><a href="arlista.html">Árlista</a></li>
-          <li><a href="index.html#rolunk">Rólunk</a></li>
-          <li><a href="index.html#termekeink" aria-current="page">Termékeink</a></li>
+          <li><a href="index.html#rolunk">Rólam</a></li>
+          <li class="has-dropdown">
+            <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="products-menu" aria-current="true">Termékek</button>
+            <ul class="dropdown" id="products-menu">
+              <li><a href="mei.html" aria-current="page">MEI</a></li>
+              <li><a href="gms.html">GMS</a></li>
+            </ul>
+          </li>
           <li><a href="index.html#galeria">Galéria</a></li>
-          <li><a href="index.html#kapcsolat">Kapcsolat</a></li>
+          <li><a href="kapcsolat.html">Kapcsolat</a></li>
         </ul>
       </nav>
     </div>
@@ -165,10 +171,10 @@
 
     <section class="cta" aria-label="Kapcsolatfelvétel">
       <div class="cta-inner">
-        <p>Ha szeretné, hogy a kezelése során MEI termékekkel dolgozzunk, jelezze időpontfoglaláskor.</p>
+        <p>Ha szeretné, hogy a kezelése során MEI termékekkel dolgozzak, jelezze időpontfoglaláskor.</p>
         <div class="cta-actions">
           <a class="btn" href="arlista.html#arckezelesek">Árlista</a>
-          <a class="btn" href="index.html#kapcsolat">Kapcsolat</a>
+          <a class="btn" href="kapcsolat.html">Kapcsolat</a>
         </div>
       </div>
     </section>
@@ -213,5 +219,7 @@
       });
     })();
   </script>
+<script src="js/nav-dropdown.js" defer></script>
+<script src="js/cookie-consent.js" defer></script>
 </body>
 </html>

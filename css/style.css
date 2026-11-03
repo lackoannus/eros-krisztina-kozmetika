@@ -221,3 +221,390 @@ p + p {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 5. Menü – "Termékeink" legördülő ---------------------------------------- */
+.nav-list .has-dropdown {
+  position: relative;
+}
+
+.nav-list .dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink, #fff);
+  background: linear-gradient(var(--brand, #b76e79), var(--brand, #b76e79)) left bottom / 0 1px no-repeat;
+  transition: background-size 0.3s ease-in-out;
+}
+
+.nav-list .dropdown-toggle::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-top: -0.2rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+}
+
+.nav-list .dropdown-toggle:hover,
+.nav-list .dropdown-toggle:focus-visible,
+.nav-list .dropdown-toggle[aria-expanded="true"],
+.nav-list .dropdown-toggle[aria-current="true"] {
+  background-size: 100% 1px;
+}
+
+.nav-list .dropdown-toggle[aria-expanded="true"]::after {
+  margin-top: 0.15rem;
+  transform: rotate(225deg);
+}
+
+.nav-list .dropdown {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list .dropdown-toggle[aria-expanded="true"] + .dropdown {
+  display: block;
+}
+
+.nav-list .dropdown a {
+  display: block;
+  white-space: nowrap;
+  background: none;
+}
+
+.nav-list .dropdown a:hover,
+.nav-list .dropdown a:focus-visible,
+.nav-list .dropdown a[aria-current="page"] {
+  color: var(--brand, #b76e79);
+}
+
+/* Asztali nézet: lebegő panel */
+@media (min-width: 769px) {
+  .nav-list .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    min-width: 190px;
+    margin-top: 0.9rem;
+    padding: 0.6rem 0;
+    transform: translateX(-50%);
+    background: rgba(30, 20, 22, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  }
+
+  /* átmenet a gomb és a panel között, hogy hover közben ne záródjon be */
+  .nav-list .dropdown::before {
+    content: "";
+    position: absolute;
+    top: -1rem;
+    left: 0;
+    right: 0;
+    height: 1rem;
+  }
+
+  .nav-list .dropdown a {
+    padding: 0.75rem 1.5rem;
+    text-align: center;
+  }
+}
+
+@media (min-width: 769px) and (hover: hover) {
+  .nav-list .has-dropdown:hover > .dropdown {
+    display: block;
+  }
+
+  .nav-list .has-dropdown:hover > .dropdown-toggle {
+    background-size: 100% 1px;
+  }
+}
+
+/* Mobil nézet: a lenyíló lista a menüpanelen belül nyílik */
+@media (max-width: 768px) {
+  .nav-list .has-dropdown {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-list .dropdown-toggle {
+    font-size: 0.95rem;
+  }
+
+  .nav-list .dropdown {
+    margin-top: 1.2rem;
+    text-align: center;
+  }
+
+  .nav-list .dropdown li + li {
+    margin-top: 1rem;
+  }
+
+  .nav-list .dropdown a {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+/* 6. Süti-hozzájárulás sáv + külső beágyazások helyőrzője ------------------ */
+.cc-banner[hidden],
+.cc-settings[hidden],
+.consent-embed iframe[hidden] {
+  display: none;
+}
+
+.cc-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2000;
+  padding: 0.75rem;
+  font-family: var(--font-body, "Montserrat", system-ui, sans-serif);
+  transform: translateY(110%);
+  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.cc-banner.is-visible {
+  transform: translateY(0);
+}
+
+.cc-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: rgba(30, 20, 22, 0.97);
+  color: #f1e6e8;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.cc-title {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.cc-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: #e6d9dc;
+}
+
+.cc-link {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cc-link:hover,
+.cc-link:focus-visible {
+  color: var(--color-primary-light, #e8c4c4);
+}
+
+.cc-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.cc-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.85rem 1.4rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Két azonos súlyú gomb: a elutasítás ugyanolyan könnyen elérhető, mint az elfogadás */
+.cc-btn--reject {
+  background: #fff;
+  color: #2b2224;
+}
+
+.cc-btn--accept {
+  background: var(--brand, #b76e79);
+  border-color: var(--brand, #b76e79);
+  color: #fff;
+}
+
+.cc-btn:hover,
+.cc-btn:focus-visible {
+  background: #fff;
+  color: var(--brand, #b76e79);
+  border-color: #fff;
+}
+
+.cc-btn:focus-visible,
+.cc-settings:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.cc-settings {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 1900;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #fff;
+  background: rgba(30, 20, 22, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.cc-settings:hover,
+.cc-settings:focus-visible {
+  background: var(--brand, #b76e79);
+  transform: translateY(-2px);
+}
+
+.cc-settings svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 768px) {
+  .cc-banner {
+    padding: 1rem 1.5rem;
+  }
+
+  .cc-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.2rem 1.6rem;
+  }
+
+  .cc-text {
+    flex: 1 1 auto;
+  }
+
+  .cc-actions {
+    flex: 0 0 auto;
+    flex-direction: row;
+  }
+
+  .cc-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+/* Külső tartalom (pl. Google Térkép) helyőrzője hozzájárulásig */
+.consent-embed {
+  position: relative;
+}
+
+.consent-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.consent-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: #67575a;
+  background:
+    repeating-linear-gradient(45deg, rgba(183, 110, 121, 0.06) 0 14px, rgba(183, 110, 121, 0.02) 14px 28px),
+    #f8f2f1;
+}
+
+.consent-embed.is-active .consent-placeholder {
+  display: none;
+}
+
+.consent-placeholder svg {
+  width: 42px;
+  height: 42px;
+  fill: none;
+  stroke: var(--brand, #b76e79);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.consent-placeholder p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.consent-placeholder .consent-btn {
+  padding: 0.75rem 1.4rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--brand, #b76e79);
+  border: 1px solid var(--brand, #b76e79);
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.consent-placeholder .consent-btn:hover,
+.consent-placeholder .consent-btn:focus-visible {
+  background: #fff;
+  color: var(--brand, #b76e79);
+}
+
+.consent-placeholder .consent-alt {
+  font-size: 0.82rem;
+  color: var(--brand, #b76e79);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

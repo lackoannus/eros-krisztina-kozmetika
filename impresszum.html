@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impresszum | GMS Kozmetika</title>
+  <meta name="description" content="A GMS Kozmetika impresszuma: Erős Krisztina egyéni vállalkozó adatai, székhely, elérhetőségek, nyilvántartási adatok és a tárhelyszolgáltató adatai.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root{--brand:#B76E79;--ink:#fff;--text:#2b2224;--muted:#67575a;--card:#fff;--line:rgba(183,110,121,.18)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Montserrat',sans-serif;color:var(--text);background:linear-gradient(180deg,#fefcfb 0%,#f8f2f1 100%)}
+    a{color:inherit;text-decoration:none}
+
+    .site-header{position:fixed;top:0;left:0;width:100%;z-index:1000;background:transparent}
+    .site-header::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);box-shadow:0 0 0 rgba(0,0,0,0);transition:all .4s ease;z-index:-1}
+    .site-header.is-scrolled::before{background:rgba(30,20,22,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 24px rgba(0,0,0,.12)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto;padding:1.5rem clamp(1.25rem,4vw,3rem);transition:padding .4s ease}
+    .site-header.is-scrolled .header-inner{padding-block:.9rem}
+    .logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--ink);position:relative;z-index:1002}
+    .logo span{color:var(--brand)}
+    .nav-list{display:flex;gap:clamp(1.2rem,2.8vw,2.6rem);list-style:none;margin:0;padding:0}
+    .nav-list a{color:var(--ink);font-size:.78rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;padding:.4rem 0;background:linear-gradient(var(--brand),var(--brand)) left bottom/0 1px no-repeat;transition:background-size .3s ease-in-out}
+    .nav-list a:hover,.nav-list a:focus-visible,.nav-list a[aria-current="page"]{background-size:100% 1px}
+    .nav-toggle{display:none;position:relative;z-index:1002;width:44px;height:44px;background:none;border:0;cursor:pointer}
+    .nav-toggle span{position:absolute;left:10px;width:24px;height:1.5px;background:var(--ink);transition:transform .4s ease,opacity .3s ease,top .4s ease}
+    .nav-toggle span:nth-child(1){top:15px}.nav-toggle span:nth-child(2){top:21px}.nav-toggle span:nth-child(3){top:27px}
+    .nav-toggle[aria-expanded="true"] span:nth-child(1){top:21px;transform:rotate(45deg)}
+    .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+    .nav-toggle[aria-expanded="true"] span:nth-child(3){top:21px;transform:rotate(-45deg)}
+    @media (max-width:768px){
+      .nav-toggle{display:block}
+      .site-nav{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(80vw,360px);background:rgba(30,20,22,.96);display:flex;align-items:center;justify-content:center;transform:translateX(100%);visibility:hidden;transition:transform .5s cubic-bezier(.77,0,.18,1),visibility 0s .5s;z-index:1001}
+      .site-nav.is-open{transform:translateX(0);visibility:visible;transition:transform .5s cubic-bezier(.77,0,.18,1)}
+      .nav-list{flex-direction:column;align-items:center;gap:2rem}
+      .nav-list a{font-size:.95rem}
+    }
+
+    main{padding-top:0}
+    .hero{position:relative;min-height:36vh;display:flex;align-items:flex-end;color:#fff;padding:7rem clamp(1.25rem,4vw,3rem) 3.5rem;background:#2f2628}
+    .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(183,110,121,.35) 0%,rgba(24,14,16,.9) 70%)}
+    .hero-inner{position:relative;max-width:900px;width:100%;margin:0 auto}
+    .eyebrow{margin:0 0 .9rem;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;opacity:.9}
+    .hero h1{margin:0 0 1rem;color:#fff;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05}
+    .hero p{max-width:720px;margin:0;line-height:1.8;color:rgba(255,255,255,.92)}
+
+    .doc-wrap{max-width:900px;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1.25rem,4vw,3rem) 4rem}
+    .doc{background:var(--card);border:1px solid var(--line);box-shadow:0 12px 36px rgba(70,45,51,.08);padding:clamp(1.4rem,4vw,3rem)}
+    .doc section + section{margin-top:2.4rem}
+    .doc h2{margin:0 0 .9rem;padding-bottom:.6rem;border-bottom:1px solid var(--line);font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15}
+    .doc p{margin:0 0 .9rem;color:var(--muted);line-height:1.8;font-size:.96rem}
+    .doc strong{color:#4b383d;font-weight:600}
+    .doc a.inline{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+    .doc dl{margin:0 0 1rem;display:grid;grid-template-columns:1fr;gap:.2rem 1.5rem}
+    @media(min-width:640px){.doc dl{grid-template-columns:minmax(170px,.35fr) 1fr}}
+    .doc dt{font-weight:500;color:#4b383d;font-size:.92rem;padding-top:.7rem;border-top:1px solid var(--line)}
+    .doc dd{margin:0 0 .4rem;color:var(--muted);line-height:1.7;font-size:.96rem;overflow-wrap:anywhere}
+    @media(min-width:640px){.doc dd{padding-top:.7rem;margin:0;border-top:1px solid var(--line)}}
+    .doc dl dt:first-of-type,.doc dl dt:first-of-type + dd{border-top:0}
+    .todo{background:#fff3cd;color:#6b4e00;padding:.05rem .35rem;border-radius:3px;font-weight:500}
+
+    .cta-wrap{max-width:900px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem) 4.5rem}
+    .cta{background:#1f1719;color:#fff;padding:2rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+    .cta p{margin:0;line-height:1.7;color:#f0e9eb}
+    .cta-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+    .btn{display:inline-block;border:1px solid #fff;padding:.75rem 1.25rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;transition:all .3s ease}
+    .btn:hover,.btn:focus-visible{background:var(--brand);border-color:var(--brand)}
+  </style>
+</head>
+<body>
+  <header class="site-header" id="header">
+    <div class="header-inner">
+      <a href="index.html#hero" class="logo" aria-label="GMS Kozmetika – főoldal">GMS<span>.</span> Kozmetika</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü megnyitása">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Főmenü">
+        <ul class="nav-list">
+          <li><a href="szolgaltatasok.html">Szolgáltatások</a></li>
+          <li><a href="arlista.html">Árlista</a></li>
+          <li><a href="index.html#rolunk">Rólam</a></li>
+          <li class="has-dropdown">
+            <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="products-menu">Termékek</button>
+            <ul class="dropdown" id="products-menu">
+              <li><a href="mei.html">MEI</a></li>
+              <li><a href="gms.html">GMS</a></li>
+            </ul>
+          </li>
+          <li><a href="index.html#galeria">Galéria</a></li>
+          <li><a href="kapcsolat.html">Kapcsolat</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Impresszum bevezető">
+      <div class="hero-inner">
+        <p class="eyebrow">GMS Kozmetika</p>
+        <h1>Impresszum</h1>
+        <p>A weboldal üzemeltetőjének és a szolgáltatás nyújtójának hivatalos adatai.</p>
+      </div>
+    </section>
+
+    <div class="doc-wrap">
+      <article class="doc">
+        <section aria-labelledby="h-szolgaltato">
+          <h2 id="h-szolgaltato">A szolgáltató adatai</h2>
+          <dl>
+            <dt>Név</dt><dd>Erős Krisztina egyéni vállalkozó</dd>
+            <dt>Kereskedelmi név</dt><dd>GMS Kozmetika</dd>
+            <dt>Székhely</dt><dd>5000 Szolnok, Mária utca 8.</dd>
+            <dt>E-mail</dt><dd><span class="todo">[kitöltendő]</span></dd>
+            <dt>Telefon</dt><dd><a class="inline" href="tel:+36702359765">+36 70 235 9765</a></dd>
+            <dt>Nyilvántartási szám</dt><dd><span class="todo">[kitöltendő]</span></dd>
+            <dt>Adószám</dt><dd><span class="todo">[kitöltendő]</span></dd>
+            <dt>Nyilvántartó hatóság</dt><dd><span class="todo">[kitöltendő]</span></dd>
+            <dt>Kamarai tagság</dt><dd><span class="todo">[kitöltendő]</span></dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="h-tarhely">
+          <h2 id="h-tarhely">Tárhelyszolgáltató adatai</h2>
+          <dl>
+            <dt>Név</dt><dd><span class="todo">[kitöltendő]</span></dd>
+            <dt>Székhely</dt><dd><span class="todo">[kitöltendő]</span></dd>
+            <dt>E-mail</dt><dd><span class="todo">[kitöltendő]</span></dd>
+            <dt>Telefon</dt><dd><span class="todo">[kitöltendő]</span></dd>
+            <dt>Weboldal</dt><dd><span class="todo">[kitöltendő]</span></dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="h-adatvedelem">
+          <h2 id="h-adatvedelem">Adatvédelem</h2>
+          <p>A weboldal használata során kezelt személyes adatokról, a sütikről és az Ön jogairól az <a class="inline" href="adatkezelesi-tajekoztato.html">Adatkezelési tájékoztatóban</a> olvashat.</p>
+        </section>
+
+        <section aria-labelledby="h-jogi">
+          <h2 id="h-jogi">Szerzői jogok és felelősség</h2>
+          <p>A weboldalon található szövegek, képek és egyéb tartalmak szerzői jogi védelem alatt állnak. A tartalom – részben vagy egészben – az üzemeltető előzetes írásbeli engedélye nélkül nem másolható, nem terjeszthető és nem hasznosítható.</p>
+          <p>Az oldalon közölt információk tájékoztató jellegűek. Az üzemeltető a tartalom pontosságára törekszik, de a változtatás jogát fenntartja. Az oldalról elérhető külső weboldalak tartalmáért az üzemeltető nem vállal felelősséget.</p>
+        </section>
+      </article>
+    </div>
+
+    <section class="cta-wrap" aria-label="Kapcsolat">
+      <div class="cta">
+        <p>Kérdése van? Keressen bizalommal.</p>
+        <div class="cta-actions">
+          <a class="btn" href="kapcsolat.html">Kapcsolat</a>
+          <a class="btn" href="tel:+36702359765">Hívás</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var header = document.getElementById('header');
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('site-nav');
+
+      function onScroll() {
+        header.classList.toggle('is-scrolled', window.scrollY > 50);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      function setMenu(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Menü bezárása' : 'Menü megnyitása');
+        nav.classList.toggle('is-open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      toggle.addEventListener('click', function () {
+        setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      nav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setMenu(false);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+
+      window.matchMedia('(min-width:769px)').addEventListener('change', function () {
+        setMenu(false);
+      });
+    })();
+  </script>
+  <script src="js/nav-dropdown.js" defer></script>
+  <script src="js/cookie-consent.js" defer></script>
+</body>
+</html>

@@ -98,10 +98,16 @@
         <ul class="nav-list">
           <li><a href="szolgaltatasok.html">Szolgáltatások</a></li>
           <li><a href="arlista.html">Árlista</a></li>
-          <li><a href="#rolunk">Rólunk</a></li>
-          <li><a href="#termekeink">Termékeink</a></li>
+          <li><a href="#rolunk">Rólam</a></li>
+          <li class="has-dropdown">
+            <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="products-menu">Termékek</button>
+            <ul class="dropdown" id="products-menu">
+              <li><a href="mei.html">MEI</a></li>
+              <li><a href="gms.html">GMS</a></li>
+            </ul>
+          </li>
           <li><a href="#galeria">Galéria</a></li>
-          <li><a href="#kapcsolat">Kapcsolat</a></li>
+          <li><a href="kapcsolat.html">Kapcsolat</a></li>
         </ul>
       </nav>
     </div>
@@ -113,9 +119,9 @@
       <div class="hero-content">
         <p class="hero-eyebrow">GMS Kozmetika</p>
         <h1>A bőr szépsége <em>a törődésben</em> rejlik</h1>
-        <p class="hero-sub">Személyre szabott arc- és testkezelések prémium hatóanyagokkal, nyugodt környezetben – hogy Ön magabiztosan, ragyogó bőrrel léphessen ki tőlünk.</p>
+        <p class="hero-sub">Személyre szabott arc- és testkezelések prémium hatóanyagokkal, nyugodt környezetben – hogy Ön magabiztosan, ragyogó bőrrel léphessen ki tőlem.</p>
         <div class="hero-actions">
-          <a href="#kapcsolat" class="btn">Elérhetőség</a>
+          <a href="kapcsolat.html" class="btn">Elérhetőség</a>
           <a href="arlista.html" class="btn">Árlista</a>
         </div>
       </div>
@@ -147,7 +153,7 @@
         @media (prefers-reduced-motion:reduce){.service-card{opacity:1;transform:none}}
       </style>
       <div class="services-inner">
-        <h2 id="services-title">Szolgáltatásaink</h2>
+        <h2 id="services-title">Szolgáltatásaim</h2>
         <p class="services-lead">Rövid betekintő a fő kezeléseinkbe – a részletes leírásokat a szolgáltatások aloldalon találja.</p>
         <div class="services-grid">
           <article class="service-card">
@@ -216,7 +222,7 @@
       </script>
     </section>
 
-    <!-- ===== RÓLUNK + TERMÉKCSALÁDOK ===== -->
+    <!-- ===== RÓLAM + TERMÉKCSALÁDOK ===== -->
     <section id="about-and-products">
       <style>
         #about-and-products { max-width: 1200px; margin: 0 auto; padding: 5rem 1.5rem; }
@@ -257,7 +263,7 @@
           <h2 class="reveal" id="rolunk">Rólam és a szalonról</h2>
           <p class="reveal">Több mint tíz éve foglalkozom bőrápolással, és hiszem, hogy minden bőrtípus egyedi figyelmet érdemel. Folyamatosan képzem magam, hogy a legmodernebb, bőrbarát eljárásokat nyújthassam vendégeimnek.</p>
           <p class="reveal">Szalonom célja, hogy a hétköznapok zaja után valódi kikapcsolódást kínáljon: nyugodt környezet, szigorú higiénia és személyre szabott kezelések várják, őszinte tanácsadással.</p>
-          <a class="btn reveal" href="#kapcsolat">Kapcsolatfelvétel</a>
+          <a class="btn reveal" href="kapcsolat.html">Kapcsolatfelvétel</a>
         </div>
       </div>
 
@@ -321,18 +327,18 @@
       <div class="why-inner">
         <div class="why-head">
           <h2 id="why-title">Miért a GMS Kozmetika?</h2>
-          <p>Számunkra a szépségápolás szakmai felelősség: minden kezelés mögött tudatos tervezés, minőségi anyagok és figyelem áll.</p>
+          <p>Számomra a szépségápolás szakmai felelősség: minden kezelés mögött tudatos tervezés, minőségi anyagok és figyelem áll.</p>
         </div>
         <div class="bento-grid">
           <article class="bento-item">
             <svg class="bento-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="21" cy="21" r="12"/><path d="M30 30l11 11M16 21h10M21 16v10"/></svg>
             <h3>Személyre szabott bőrdiagnosztika</h3>
-            <p>Minden kezelést alapos bőrelemzéssel kezdünk, így a protokoll az Ön bőrtípusához, élethelyzetéhez és céljaihoz igazodik – nem sablon szerint dolgozunk.</p>
+            <p>Minden kezelést alapos bőrelemzéssel kezdek, így a protokoll az Ön bőrtípusához, élethelyzetéhez és céljaihoz igazodik – nem sablon szerint dolgozom.</p>
           </article>
           <article class="bento-item">
             <svg class="bento-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6c8 9 12 14 12 21a12 12 0 0 1-24 0c0-7 4-12 12-21z"/><path d="M18 28a6 6 0 0 0 6 6"/></svg>
             <h3>Prémium hatóanyagok</h3>
-            <p>Bizonyítottan hatékony, dermatológiailag tesztelt professzionális készítményekkel dolgozunk, látható és tartós eredményért.</p>
+            <p>Bizonyítottan hatékony, dermatológiailag tesztelt professzionális készítményekkel dolgozom, látható és tartós eredményért.</p>
           </article>
           <article class="bento-item">
             <svg class="bento-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l20-9 20 9-20 9z"/><path d="M12 22v10c0 3 6 6 12 6s12-3 12-6V22"/></svg>
@@ -403,10 +409,10 @@
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
-          <span>Hol találom a szalont, és van-e parkolás a Mária út 5. közelében?</span><span class="faq-icon" aria-hidden="true"></span>
+          <span>Hol találom a szalont, és van-e parkolás a Mária utca 8. közelében?</span><span class="faq-icon" aria-hidden="true"></span>
         </button>
         <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1">
-          <p>Kozmetikánk Szolnok belvárosában, a Mária út 5. szám alatt található. Az épület környékén ingyenes és fizetős parkolóhelyek is elérhetők, a szalon pedig gyalog és tömegközlekedéssel is könnyen megközelíthető.</p>
+          <p>Kozmetikám Szolnok belvárosában, a Mária utca 8. szám alatt található. Az épület környékén ingyenes és fizetős parkolóhelyek is elérhetők, a szalon pedig gyalog és tömegközlekedéssel is könnyen megközelíthető.</p>
         </div>
       </div>
 
@@ -415,16 +421,16 @@
           <span>Hogyan tudok időpontot foglalni?</span><span class="faq-icon" aria-hidden="true"></span>
         </button>
         <div class="faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2">
-          <p>Időpontot az oldal foglalási űrlapján, telefonon vagy e-mailben kérhet. Kozmetika Szolnokon – nálunk a kezelések előzetes egyeztetéssel zajlanak, hogy mindig elegendő időt szánhassunk Önre.</p>
+          <p>Időpontot az oldal foglalási űrlapján, telefonon vagy e-mailben kérhet. Kozmetika Szolnokon – nálam a kezelések előzetes egyeztetéssel zajlanak, hogy mindig elegendő időt szánhassak Önre.</p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
-          <span>Milyen bőrtípusokra kínáltok kezeléseket?</span><span class="faq-icon" aria-hidden="true"></span>
+          <span>Milyen bőrtípusokra kínálsz kezeléseket?</span><span class="faq-icon" aria-hidden="true"></span>
         </button>
         <div class="faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3">
-          <p>Száraz, zsíros, kombinált, érzékeny és érett bőrre egyaránt kínálunk személyre szabott arckezeléseket. Az első alkalommal bőranalízist végzünk, és ez alapján állítjuk össze a kezelési tervet.</p>
+          <p>Száraz, zsíros, kombinált, érzékeny és érett bőrre egyaránt kínálok személyre szabott arckezeléseket. Az első alkalommal bőranalízist végzek, és ez alapján állítom össze a kezelési tervet.</p>
         </div>
       </div>
 
@@ -433,16 +439,16 @@
           <span>Milyen szolgáltatásokat kínál a szalon?</span><span class="faq-icon" aria-hidden="true"></span>
         </button>
         <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4">
-          <p>Széles kínálatunkban megtalálhatók a klasszikus és speciális arckezelések, bőrmegújító eljárások, szemöldök- és szempillaápolás, valamint testkezelések. A Mária út 5. alatti szalonunkban minden kezelést professzionális eszközökkel végzünk.</p>
+          <p>Széles kínálatomban megtalálhatók a klasszikus és speciális arckezelések, bőrmegújító eljárások, szemöldök- és szempillaápolás, valamint testkezelések. A Mária utca 8. alatti szalonomban minden kezelést professzionális eszközökkel végzek.</p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
-          <span>Milyen termékeket használtok a kezelésekhez?</span><span class="faq-icon" aria-hidden="true"></span>
+          <span>Milyen termékeket használsz a kezelésekhez?</span><span class="faq-icon" aria-hidden="true"></span>
         </button>
         <div class="faq-answer" id="faq-a5" role="region" aria-labelledby="faq-q5">
-          <p>Kizárólag prémium kozmetikai termékeket használunk, amelyek bizonyított hatóanyagokat tartalmaznak. Az otthoni ápoláshoz is segítünk kiválasztani a megfelelő termékeket.</p>
+          <p>Kizárólag prémium kozmetikai termékeket használok, amelyek bizonyított hatóanyagokat tartalmaznak. Az otthoni ápoláshoz is segítek kiválasztani a megfelelő termékeket.</p>
         </div>
       </div>
 
@@ -451,7 +457,7 @@
           <span>Mi a teendő, ha le kell mondanom a foglalást?</span><span class="faq-icon" aria-hidden="true"></span>
         </button>
         <div class="faq-answer" id="faq-a6" role="region" aria-labelledby="faq-q6">
-          <p>Kérjük, a lemondást legalább 24 órával korábban jelezze telefonon vagy e-mailben, így az időpontot továbbadhatjuk más szolnoki vendégeinknek.</p>
+          <p>Kérem, a lemondást legalább 24 órával korábban jelezze telefonon vagy e-mailben, így az időpontot továbbadhatom más szolnoki vendégeimnek.</p>
         </div>
       </div>
 
@@ -510,13 +516,13 @@
         .review-author span { font-size: .8rem; color: #9a7b72; letter-spacing: .04em; }
         @media (min-width: 900px) { .testimonials-slider { padding: 20px 40px; scroll-padding: 0 40px; } }
       </style>
-      <h2 id="testimonials-title">Vendégeink őszinte véleménye</h2>
+      <h2 id="testimonials-title">Vendégeim őszinte véleménye</h2>
       <div class="testimonials-slider" tabindex="0" role="region" aria-label="Vendégvélemények">
         <article class="review-card">
           <div class="review-stars" role="img" aria-label="5 csillag az 5-ből">
             <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>
           </div>
-          <p class="review-text">„Nagyon precíz, odafigyelő munka. Az arckezelés után napokig sugárzott a bőröm, és végre találtam egy szolnoki szalont, ahol tényleg a bőrtípusomhoz igazítanak mindent.”</p>
+          <p class="review-text">„Nagyon precíz, odafigyelő munka. Az arckezelés után napokig sugárzott a bőröm, és végre találtam egy szolnoki szalont, ahol tényleg a bőrtípusomhoz igazodik minden.”</p>
           <div class="review-author"><strong>Nagy-Kovács Anna</strong><span>Igazolt vendég</span></div>
         </article>
         <article class="review-card">
@@ -530,7 +536,7 @@
           <div class="review-stars" role="img" aria-label="5 csillag az 5-ből">
             <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>
           </div>
-          <p class="review-text">„Kizárólag minőségi, bizonyítottan hatékony professzionális termékeket használnak. A szempilla- és szemöldökkezelés tartós lett, és a bőröm sem irritálódott.”</p>
+          <p class="review-text">„Kizárólag minőségi, bizonyítottan hatékony professzionális termékeket használ. A szempilla- és szemöldökkezelés tartós lett, és a bőröm sem irritálódott.”</p>
           <div class="review-author"><strong>Tóth Villő</strong><span>Igazolt vendég</span></div>
         </article>
         <article class="review-card">
@@ -578,16 +584,18 @@
       <div class="footer-grid">
         <div class="footer-col">
           <a href="#" class="footer-logo" aria-label="GMS Kozmetika – kezdőlap">GMS <span>Kozmetika</span></a>
-          <p>Természetes szépség, professzionális törődéssel – minden vendégünk számára.</p>
+          <p>Természetes szépség, professzionális törődéssel – minden vendégem számára.</p>
           <p style="margin-top:1rem"><a href="arlista.html">Árlista megtekintése &rarr;</a></p>
         </div>
         <div class="footer-col">
           <h3 class="footer-title">Kapcsolat</h3>
           <address>
             <ul>
-              <li>5000 Szolnok, Mária út 5.</li>
-              <li><a href="tel:+36000000000">+36 00 000 0000</a></li>
+              <li>Erős Krisztina – kozmetikus</li>
+              <li>5000 Szolnok, Mária utca 8.</li>
+              <li><a href="tel:+36702359765">+36 70 235 9765</a></li>
               <li><a href="mailto:info@example.hu">info@example.hu</a></li>
+              <li><a href="kapcsolat.html">Térkép és útvonaltervezés &rarr;</a></li>
             </ul>
           </address>
         </div>
@@ -617,6 +625,7 @@
           <li><a href="impresszum.html">Impresszum</a></li>
           <li><a href="adatkezelesi-tajekoztato.html">Adatkezelési Tájékoztató</a></li>
           <li><a href="aszf.html">ÁSZF</a></li>
+          <li><a href="#" data-cookie-settings>Süti beállítások</a></li>
         </ul>
       </div>
     </div>
@@ -659,5 +668,7 @@
   </script>
 
   <!-- Strukturált adat (LocalBusiness / BeautySalon JSON-LD) kerül ide a későbbiekben -->
+<script src="js/nav-dropdown.js" defer></script>
+<script src="js/cookie-consent.js" defer></script>
 </body>
 </html>

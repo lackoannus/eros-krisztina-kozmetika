@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adatkezelési tájékoztató | GMS Kozmetika</title>
+  <meta name="description" content="A GMS Kozmetika adatkezelési tájékoztatója: milyen személyes adatokat, milyen célból és meddig kezelünk, a weboldal sütijei, a Google Analytics és a Google Térkép használata, valamint az érintetti jogok.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root{--brand:#B76E79;--ink:#fff;--text:#2b2224;--muted:#67575a;--card:#fff;--line:rgba(183,110,121,.18)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Montserrat',sans-serif;color:var(--text);background:linear-gradient(180deg,#fefcfb 0%,#f8f2f1 100%)}
+    a{color:inherit;text-decoration:none}
+
+    .site-header{position:fixed;top:0;left:0;width:100%;z-index:1000;background:transparent}
+    .site-header::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);box-shadow:0 0 0 rgba(0,0,0,0);transition:all .4s ease;z-index:-1}
+    .site-header.is-scrolled::before{background:rgba(30,20,22,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 24px rgba(0,0,0,.12)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto;padding:1.5rem clamp(1.25rem,4vw,3rem);transition:padding .4s ease}
+    .site-header.is-scrolled .header-inner{padding-block:.9rem}
+    .logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--ink);position:relative;z-index:1002}
+    .logo span{color:var(--brand)}
+    .nav-list{display:flex;gap:clamp(1.2rem,2.8vw,2.6rem);list-style:none;margin:0;padding:0}
+    .nav-list a{color:var(--ink);font-size:.78rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;padding:.4rem 0;background:linear-gradient(var(--brand),var(--brand)) left bottom/0 1px no-repeat;transition:background-size .3s ease-in-out}
+    .nav-list a:hover,.nav-list a:focus-visible,.nav-list a[aria-current="page"]{background-size:100% 1px}
+    .nav-toggle{display:none;position:relative;z-index:1002;width:44px;height:44px;background:none;border:0;cursor:pointer}
+    .nav-toggle span{position:absolute;left:10px;width:24px;height:1.5px;background:var(--ink);transition:transform .4s ease,opacity .3s ease,top .4s ease}
+    .nav-toggle span:nth-child(1){top:15px}.nav-toggle span:nth-child(2){top:21px}.nav-toggle span:nth-child(3){top:27px}
+    .nav-toggle[aria-expanded="true"] span:nth-child(1){top:21px;transform:rotate(45deg)}
+    .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+    .nav-toggle[aria-expanded="true"] span:nth-child(3){top:21px;transform:rotate(-45deg)}
+    @media (max-width:768px){
+      .nav-toggle{display:block}
+      .site-nav{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(80vw,360px);background:rgba(30,20,22,.96);display:flex;align-items:center;justify-content:center;transform:translateX(100%);visibility:hidden;transition:transform .5s cubic-bezier(.77,0,.18,1),visibility 0s .5s;z-index:1001}
+      .site-nav.is-open{transform:translateX(0);visibility:visible;transition:transform .5s cubic-bezier(.77,0,.18,1)}
+      .nav-list{flex-direction:column;align-items:center;gap:2rem}
+      .nav-list a{font-size:.95rem}
+    }
+
+    main{padding-top:0}
+    .hero{position:relative;min-height:40vh;display:flex;align-items:flex-end;color:#fff;padding:7rem clamp(1.25rem,4vw,3rem) 3.5rem;background:#2f2628}
+    .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(183,110,121,.35) 0%,rgba(24,14,16,.9) 70%)}
+    .hero-inner{position:relative;max-width:900px;width:100%;margin:0 auto}
+    .eyebrow{margin:0 0 .9rem;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;opacity:.9}
+    .hero h1{margin:0 0 1rem;color:#fff;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.2rem,5.5vw,4rem);line-height:1.08}
+    .hero p{max-width:720px;margin:0;line-height:1.8;color:rgba(255,255,255,.92)}
+
+    .doc-wrap{max-width:900px;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1.25rem,4vw,3rem) 4rem}
+    .doc{background:var(--card);border:1px solid var(--line);box-shadow:0 12px 36px rgba(70,45,51,.08);padding:clamp(1.4rem,4vw,3rem)}
+    .updated{margin:0 0 1.6rem;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#8b767b}
+
+    .toc{margin:0 0 2.4rem;padding:1.2rem 1.4rem;background:#faf4f3;border:1px solid var(--line)}
+    .toc h2{margin:0 0 .6rem;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.4rem}
+    .toc ol{margin:0;padding-left:1.2rem;columns:1;column-gap:2rem}
+    @media(min-width:700px){.toc ol{columns:2}}
+    .toc li{margin:.3rem 0;line-height:1.5;break-inside:avoid}
+    .toc a{color:var(--brand);background:linear-gradient(var(--brand),var(--brand)) left bottom/0 1px no-repeat;transition:background-size .3s ease-in-out}
+    .toc a:hover,.toc a:focus-visible{background-size:100% 1px}
+
+    .doc section{scroll-margin-top:100px}
+    .doc section + section{margin-top:2.4rem}
+    .doc h2{margin:0 0 .9rem;padding-bottom:.6rem;border-bottom:1px solid var(--line);font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.6rem,3vw,2rem);line-height:1.15}
+    .doc h3{margin:1.5rem 0 .5rem;font-size:.82rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
+    .doc p{margin:0 0 .9rem;color:var(--muted);line-height:1.8;font-size:.96rem}
+    .doc ul{margin:0 0 .9rem;padding-left:1.2rem;color:var(--muted)}
+    .doc li{margin:.35rem 0;line-height:1.75;font-size:.96rem}
+    .doc strong{color:#4b383d;font-weight:600}
+    .doc a.inline{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+    .doc dl{margin:0 0 1rem;display:grid;grid-template-columns:1fr;gap:.2rem 1.5rem}
+    @media(min-width:640px){.doc dl{grid-template-columns:minmax(150px,.35fr) 1fr}}
+    .doc dt{font-weight:500;color:#4b383d;font-size:.92rem;padding-top:.4rem}
+    .doc dd{margin:0 0 .4rem;color:var(--muted);line-height:1.7;font-size:.96rem;overflow-wrap:anywhere}
+    @media(min-width:640px){.doc dd{padding-top:.4rem;margin:0}}
+    .todo{background:#fff3cd;color:#6b4e00;padding:.05rem .35rem;border-radius:3px;font-weight:500}
+    .table-wrap{overflow-x:auto;margin:0 0 1rem;border:1px solid var(--line)}
+    .doc table{width:100%;min-width:640px;border-collapse:collapse;font-size:.88rem}
+    .doc caption{text-align:left;padding:.7rem .9rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#8b767b;caption-side:top}
+    .doc th,.doc td{text-align:left;vertical-align:top;padding:.7rem .9rem;border-top:1px solid var(--line);line-height:1.6;color:var(--muted)}
+    .doc th{background:#faf4f3;color:#4b383d;font-weight:500}
+    .doc td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+    .note{padding:1rem 1.2rem;background:#faf4f3;border-left:3px solid var(--brand);margin:0 0 1rem}
+    .note p{margin:0}
+
+    .cta-wrap{max-width:900px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem) 4.5rem}
+    .cta{background:#1f1719;color:#fff;padding:2rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+    .cta p{margin:0;line-height:1.7;color:#f0e9eb}
+    .cta-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+    .btn{display:inline-block;border:1px solid #fff;padding:.75rem 1.25rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;background:none;color:#fff;font-family:inherit;cursor:pointer;transition:all .3s ease}
+    .btn:hover,.btn:focus-visible{background:var(--brand);border-color:var(--brand)}
+  </style>
+</head>
+<body>
+  <header class="site-header" id="header">
+    <div class="header-inner">
+      <a href="index.html#hero" class="logo" aria-label="GMS Kozmetika – főoldal">GMS<span>.</span> Kozmetika</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü megnyitása">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Főmenü">
+        <ul class="nav-list">
+          <li><a href="szolgaltatasok.html">Szolgáltatások</a></li>
+          <li><a href="arlista.html">Árlista</a></li>
+          <li><a href="index.html#rolunk">Rólam</a></li>
+          <li class="has-dropdown">
+            <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="products-menu">Termékek</button>
+            <ul class="dropdown" id="products-menu">
+              <li><a href="mei.html">MEI</a></li>
+              <li><a href="gms.html">GMS</a></li>
+            </ul>
+          </li>
+          <li><a href="index.html#galeria">Galéria</a></li>
+          <li><a href="kapcsolat.html">Kapcsolat</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Adatkezelési tájékoztató bevezető">
+      <div class="hero-inner">
+        <p class="eyebrow">GMS Kozmetika</p>
+        <h1>Adatkezelési tájékoztató</h1>
+        <p>Átlátható információk arról, hogyan kezelem a személyes adatait a weboldal használata és az időpontfoglalás során.</p>
+      </div>
+    </section>
+
+    <div class="doc-wrap">
+      <article class="doc">
+        <p class="updated">Hatályos: 2026. november 3-tól</p>
+
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">Tartalom</h2>
+          <ol>
+            <li><a href="#adatkezelo">Az adatkezelő adatai</a></li>
+            <li><a href="#alapelvek">Alapelvek és jogszabályi háttér</a></li>
+            <li><a href="#adatkezelesek">Az adatkezelések részletei</a></li>
+            <li><a href="#sutik">Sütik és hasonló technológiák</a></li>
+            <li><a href="#kulso">Külső szolgáltatók, adatfeldolgozók</a></li>
+            <li><a href="#tovabbitas">Adattovábbítás és adatbiztonság</a></li>
+            <li><a href="#jogok">Az Ön jogai</a></li>
+            <li><a href="#jogorvoslat">Jogorvoslati lehetőségek</a></li>
+            <li><a href="#modositas">A tájékoztató módosítása</a></li>
+          </ol>
+        </nav>
+
+        <section id="adatkezelo" aria-labelledby="h-adatkezelo">
+          <h2 id="h-adatkezelo">1. Az adatkezelő adatai</h2>
+          <dl>
+            <dt>Adatkezelő</dt><dd>Erős Krisztina egyéni vállalkozó (GMS Kozmetika)</dd>
+            <dt>Telefon</dt><dd><a class="inline" href="tel:+36702359765">+36 70 235 9765</a></dd>
+            <dt>E-mail</dt><dd><span class="todo">[e-mail cím kitöltendő]</span></dd>
+          </dl>
+          <p>A részletes cégadatok az <a class="inline" href="impresszum.html">Impresszumban</a> találhatók.</p>
+        </section>
+        <section id="alapelvek" aria-labelledby="h-alapelvek">
+          <h2 id="h-alapelvek">2. Alapelvek és jogszabályi háttér</h2>
+          <p>Az adatkezelés a GDPR és a hazai jogszabályok előírásai szerint történik. Személyes adatait csak a szükséges mértékben, meghatározott célból és csak addig kezelem, amíg az a cél eléréséhez szükséges. Automatizált döntéshozatalt vagy profilalkotást nem végzek, hírlevelet és közvetlen üzletszerzési üzenetet nem küldök.</p>
+        </section>
+        <section id="adatkezelesek" aria-labelledby="h-adatkezelesek">
+          <h2 id="h-adatkezelesek">3. Az adatkezelések részletei</h2>
+
+          <h3>3.1. Időpontfoglalás (telefonon, üzenetben)</h3>
+          <ul>
+            <li><strong>Kezelt adatok:</strong> név, telefonszám, a kért kezelés és az időpont, valamint az Ön által megadott egyéb, az időpont egyeztetéséhez szükséges információ.</li>
+            <li><strong>Cél:</strong> az időpont rögzítése, egyeztetése, szükség esetén módosítása vagy lemondása.</li>
+            <li><strong>Jogalap:</strong> a szerződés megkötését megelőző lépések megtétele az Ön kérésére (GDPR 6. cikk (1) bekezdés b) pont).</li>
+            <li><strong>Megőrzés:</strong> az időpont teljesítéséig, illetve lemondás esetén annak rögzítéséig; ha a szolgáltatást igénybe veszi, lásd a 3.2. pontot.</li>
+          </ul>
+          <p>A weboldalon nincs foglalási vagy kapcsolatfelvételi űrlap, a weboldalon keresztül személyes adatot nem kérek Öntől. Az időpontfoglalás telefonon történik.</p>
+
+          <h3>3.2. Szolgáltatás nyújtása, vendég-nyilvántartás</h3>
+          <ul>
+            <li><strong>Kezelt adatok:</strong> név, elérhetőség, az igénybe vett kezelések és azok időpontja, a kezelés lefolytatásához szükséges bőr- és kezelési információk (pl. bőrtípus, korábbi kezelések, a kezelést befolyásoló egészségi állapot, allergia), valamint a számlázáshoz szükséges adatok.</li>
+            <li><strong>Cél:</strong> a kezelés biztonságos és személyre szabott elvégzése, a szolgáltatás nyújtása, számlázás, jogi igények érvényesítése.</li>
+            <li><strong>Jogalap:</strong> a szerződés teljesítése (GDPR 6. cikk (1) bekezdés b) pont); a számla kiállítása és megőrzése jogi kötelezettség teljesítése (6. cikk (1) bekezdés c) pont); az egészségi állapotra vonatkozó adatok esetén az Ön kifejezett hozzájárulása (9. cikk (2) bekezdés a) pont), amelyet a kezelés előtt személyesen kér tőlem.</li>
+            <li><strong>Megőrzés:</strong> a vendég-nyilvántartás adatait a szolgáltatás igénybevételét követő 5 évig őrzöm (Ptk. szerinti általános elévülési idő); a számviteli bizonylatokat a számviteli törvény szerinti 8 évig. Hozzájárulásának visszavonása esetén az egészségi állapotra vonatkozó adatokat törlöm, kivéve, ha azok megőrzésére jogi igény érvényesítése miatt van szükség.</li>
+          </ul>
+          <p>Az egészségi állapotra vonatkozó adatok megadása nem kötelező, azonban ezek hiányában előfordulhat, hogy a kezelést biztonsági okból nem tudom elvégezni.</p>
+
+          <h3>3.3. A weboldal látogatása (szerver naplófájlok)</h3>
+          <ul>
+            <li><strong>Kezelt adatok:</strong> IP-cím, a látogatás időpontja, a lekért oldal, a böngésző és az eszköz típusa.</li>
+            <li><strong>Cél:</strong> a weboldal biztonságos és megbízható üzemeltetése, hibák és visszaélések felderítése.</li>
+            <li><strong>Jogalap:</strong> jogos érdek (GDPR 6. cikk (1) bekezdés f) pont).</li>
+            <li><strong>Megőrzés:</strong> a tárhelyszolgáltató szabályzata szerinti időtartamig.</li>
+          </ul>
+
+          <h3>3.4. Süti-hozzájárulás kezelése</h3>
+          <p>A sütikkel kapcsolatos döntését a böngészőjében tárolom (lásd a 4. pontot), ez nem kerül hozzám vagy harmadik félhez. Célja annak megjegyzése, hogy ne kelljen minden látogatáskor újra döntenie. Jogalapja jogos érdek és az Ön döntésének érvényesítése, tárolási ideje 12 hónap.</p>
+        </section>
+
+        <section id="sutik" aria-labelledby="h-sutik">
+          <h2 id="h-sutik">4. Sütik és hasonló technológiák</h2>
+          <p>A weboldal első látogatáskor sütibeállító sávot jelenít meg. A <strong>működéshez feltétlenül szükséges</strong> elemek hozzájárulás nélkül is működnek, a <strong>statisztikai célú Google Analytics</strong> és a <strong>Google Térkép</strong> azonban csak az Ön hozzájárulása után töltődik be. Ha a „Csak a szükségesek” gombot választja, ezek a szolgáltatások nem kapnak adatot a látogatásáról.</p>
+
+          <div class="table-wrap" role="region" aria-label="Sütik és tárolók listája" tabindex="0">
+            <table>
+              <caption>A weboldal által használt sütik és tárolók</caption>
+              <thead>
+                <tr><th scope="col">Név</th><th scope="col">Szolgáltató</th><th scope="col">Cél</th><th scope="col">Időtartam</th><th scope="col">Típus</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>gms_cookie_consent</td><td>GMS Kozmetika (saját)</td><td>A süti-hozzájárulási döntés megjegyzése (böngésző tárolójában, ennek hiányában sütiben).</td><td>12 hónap</td><td>Szükséges</td></tr>
+                <tr><td>_ga</td><td>Google LLC</td><td>A látogatók megkülönböztetése statisztikai célból.</td><td>2 év</td><td>Statisztikai (hozzájárulással)</td></tr>
+                <tr><td>_ga_&lt;azonosító&gt;</td><td>Google LLC</td><td>A munkamenet állapotának tárolása a Google Analytics 4 mérésben.</td><td>2 év</td><td>Statisztikai (hozzájárulással)</td></tr>
+                <tr><td>Google Térkép sütik</td><td>Google LLC</td><td>A beágyazott térkép megjelenítése és működtetése; a Google saját sütiket helyezhet el.</td><td>A Google szabályai szerint</td><td>Külső beágyazás (hozzájárulással)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Google Analytics</h3>
+          <p>A Google Analytics a látogatottság anonim, összesített elemzésére szolgál (pl. mely oldalakat nézik meg a legtöbben, milyen eszközön). A mérés során az Ön IP-címét a Google a szolgáltatás beállításai szerint anonimizálja. Jogalap: az Ön hozzájárulása (GDPR 6. cikk (1) bekezdés a) pont). A Google Analytics adatmegőrzési ideje a beállításoktól függően legfeljebb 14 hónap.</p>
+
+          <h3>Google Térkép</h3>
+          <p>A <a class="inline" href="kapcsolat.html">Kapcsolat</a> oldalon beágyazott Google Térkép található. Hozzájárulásáig a térkép helyén csak egy tájékoztató felület látszik, a Google szervereivel nem jön létre kapcsolat. A térkép betöltésekor a Google megkapja az Ön IP-címét és a böngészőjének adatait, és sütiket helyezhet el. Jogalap: az Ön hozzájárulása (GDPR 6. cikk (1) bekezdés a) pont). Ha nem járul hozzá, a térkép betöltése nélkül is megnyithatja a címet a Google Térképen egy külön hivatkozással.</p>
+
+          <h3>Hozzájárulás módosítása és visszavonása</h3>
+          <p>Döntését bármikor módosíthatja vagy visszavonhatja: az oldal bal alsó sarkában lévő süti-ikonra kattintva, illetve a főoldal láblécében található „Süti beállítások” hivatkozással, vagy az alábbi gombbal. A visszavonás nem érinti a visszavonás előtti adatkezelés jogszerűségét. A böngészője beállításaiban a sütiket bármikor törölheti vagy letilthatja.</p>
+          <p><button type="button" class="btn" data-cookie-settings style="border-color:var(--brand);color:var(--brand)">Süti beállítások megnyitása</button></p>
+        </section>
+
+        <section id="kulso" aria-labelledby="h-kulso">
+          <h2 id="h-kulso">5. Külső szolgáltatók, adatfeldolgozók</h2>
+          <p>Személyes adatait nem értékesítem és marketing célból nem adom át. Az alábbi szolgáltatók vesznek részt a weboldal működtetésében:</p>
+          <ul>
+            <li><strong>Tárhelyszolgáltató:</strong> <span class="todo">[a tárhelyszolgáltató neve és címe kitöltendő]</span> – a weboldal kiszolgálása és a szerver naplófájlok kezelése.</li>
+            <li><strong>Google LLC</strong> (1600 Amphitheatre Parkway, Mountain View, CA 94043, USA; EGT-ben: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Írország) – Google Analytics és Google Térkép, kizárólag az Ön hozzájárulása után.</li>
+            <li><strong>Google Fonts</strong> (Google) – a weboldal betűtípusait a Google szerverei szolgáltatják, ezért az oldal megnyitásakor az Ön IP-címe és böngészőinformációi a Google-hoz kerülhetnek. Jogalap: jogos érdek (az oldal egységes megjelenése).</li>
+            <li><strong>Unsplash</strong> (images.unsplash.com) – az oldal egyes, jelenleg ideiglenes képeit külső képtároló szolgáltatja, ezért ezek betöltésekor az Ön IP-címe a szolgáltatóhoz kerülhet. A képek saját képekre cserélésével ez a szolgáltató megszűnik.</li>
+          </ul>
+          <p>A könyvelési és adózási feladatokhoz – amennyiben külső szakembert veszek igénybe – a számviteli és adójogi előírások szerint, megfelelő adatfeldolgozói szerződés mellett adok át adatot. Adatot hatóságnak csak jogszabályi felhatalmazás vagy kötelezettség alapján adok át.</p>
+        </section>
+
+        <section id="tovabbitas" aria-labelledby="h-tovabbitas">
+          <h2 id="h-tovabbitas">6. Adattovábbítás és adatbiztonság</h2>
+          <p>A Google szolgáltatásai igénybevételekor az adatok az Egyesült Államokba is továbbítódhatnak; ezt a Google az EU–USA adatvédelmi keretrendszer (Data Privacy Framework) szerinti tanúsítványa, illetve a szabványos szerződéses feltételek alapozzák meg, és csak az Ön hozzájárulásával történik. A nyilvántartásokat illetéktelen hozzáféréstől védett módon tárolom, az adatokhoz csak én férek hozzá; adatvédelmi incidens esetén a jogszabályok szerint értesítem a hatóságot és szükség esetén az érintetteket.</p>
+        </section>
+        <section id="jogok" aria-labelledby="h-jogok">
+          <h2 id="h-jogok">7. Az Ön jogai</h2>
+          <p>Ön jogosult kérelmezni az adataihoz való hozzáférést, azok helyesbítését, törlését vagy az adatkezelés korlátozását, tiltakozhat az adatkezelés ellen, kérheti adatai hordozhatóságát, és a hozzájárulását bármikor visszavonhatja (a sütik esetében a 4. pontban leírt módon). Kérelmét az 1. pontban megadott elérhetőségeken terjesztheti elő, amelyre legfeljebb egy hónapon belül válaszolok.</p>
+        </section>
+        <section id="jogorvoslat" aria-labelledby="h-jogorvoslat">
+          <h2 id="h-jogorvoslat">8. Jogorvoslati lehetőségek</h2>
+          <p>Ha úgy érzi, hogy személyes adatai kezelése során megsértettem a jogait, először kérem, keressen meg az elérhetőségeimen, hogy a problémát közösen rendezhessük. Panaszával az alábbi hatósághoz is fordulhat:</p>
+          <dl>
+            <dt>Hatóság</dt><dd>Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)</dd>
+            <dt>Cím</dt><dd>1055 Budapest, Falk Miksa utca 9-11.</dd>
+            <dt>Levelezési cím</dt><dd>1363 Budapest, Pf. 9.</dd>
+            <dt>Telefon</dt><dd>+36 (1) 391-1400</dd>
+            <dt>E-mail</dt><dd>ugyfelszolgalat@naih.hu</dd>
+            <dt>Weboldal</dt><dd><a class="inline" href="https://www.naih.hu" target="_blank" rel="noopener noreferrer">www.naih.hu</a></dd>
+          </dl>
+          <p>Jogainak megsértése esetén bírósághoz is fordulhat; a per – az Ön választása szerint – a lakóhelye vagy tartózkodási helye szerinti törvényszék előtt is megindítható.</p>
+        </section>
+
+        <section id="modositas" aria-labelledby="h-modositas">
+          <h2 id="h-modositas">9. A tájékoztató módosítása</h2>
+          <p>Fenntartom a jogot, hogy jogszabályi változás vagy az adatkezelés módosulása esetén ezt a tájékoztatót frissítsem. A mindenkori hatályos változat ezen az oldalon érhető el, a módosítás dátumát az oldal tetején tüntetem fel. Lényeges változás esetén a süti-hozzájárulást is újra kérem.</p>
+        </section>
+      </article>
+    </div>
+
+    <section class="cta-wrap" aria-label="Kapcsolat">
+      <div class="cta">
+        <p>Kérdése van az adatai kezelésével kapcsolatban? Keressen bizalommal.</p>
+        <div class="cta-actions">
+          <a class="btn" href="kapcsolat.html">Kapcsolat</a>
+          <a class="btn" href="tel:+36702359765">Hívás</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var header = document.getElementById('header');
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('site-nav');
+
+      function onScroll() {
+        header.classList.toggle('is-scrolled', window.scrollY > 50);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      function setMenu(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Menü bezárása' : 'Menü megnyitása');
+        nav.classList.toggle('is-open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      toggle.addEventListener('click', function () {
+        setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      nav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setMenu(false);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+
+      window.matchMedia('(min-width:769px)').addEventListener('change', function () {
+        setMenu(false);
+      });
+    })();
+  </script>
+  <script src="js/nav-dropdown.js" defer></script>
+  <script src="js/cookie-consent.js" defer></script>
+</body>
+</html>
