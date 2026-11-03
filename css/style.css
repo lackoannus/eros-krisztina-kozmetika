@@ -359,18 +359,18 @@ p + p {
 
 /* 6. Süti-hozzájárulás sáv + külső beágyazások helyőrzője ------------------ */
 .cc-banner[hidden],
-.cc-settings[hidden],
 .consent-embed iframe[hidden] {
   display: none;
 }
 
+/* A sáv a fejléc (z-index 1000) alatt marad, így a nyitott mobilmenüt nem takarja el */
 .cc-banner {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 2000;
-  padding: 0.75rem;
+  z-index: 900;
+  padding: 0.5rem;
   font-family: var(--font-body, "Montserrat", system-ui, sans-serif);
   transform: translateY(110%);
   transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.3, 1);
@@ -383,21 +383,21 @@ p + p {
 .cc-inner {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 1.1rem 1.2rem;
+  padding: 0.9rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
   background: rgba(30, 20, 22, 0.97);
   color: #f1e6e8;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
 }
 
 .cc-title {
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.2rem;
   font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
-  font-size: 1.35rem;
+  font-size: 1.15rem;
   font-weight: 600;
   line-height: 1.2;
   color: #fff;
@@ -405,8 +405,8 @@ p + p {
 
 .cc-desc {
   margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.65;
+  font-size: 0.78rem;
+  line-height: 1.5;
   color: #e6d9dc;
 }
 
@@ -423,27 +423,28 @@ p + p {
 
 .cc-actions {
   display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
+  flex-direction: row;
+  gap: 0.5rem;
 }
 
 .cc-btn {
   flex: 1 1 0;
   min-width: 0;
-  padding: 0.85rem 1.4rem;
+  min-height: 44px;
+  padding: 0.6rem 0.5rem;
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  line-height: 1.3;
+  line-height: 1.25;
   border: 1px solid #fff;
   border-radius: 999px;
   cursor: pointer;
   transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
-/* Két azonos súlyú gomb: a elutasítás ugyanolyan könnyen elérhető, mint az elfogadás */
+/* Két azonos súlyú gomb: az elutasítás ugyanolyan könnyen elérhető, mint az elfogadás */
 .cc-btn--reject {
   background: #fff;
   color: #2b2224;
@@ -462,46 +463,9 @@ p + p {
   border-color: #fff;
 }
 
-.cc-btn:focus-visible,
-.cc-settings:focus-visible {
+.cc-btn:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 2px;
-}
-
-.cc-settings {
-  position: fixed;
-  left: 1rem;
-  bottom: 1rem;
-  z-index: 1900;
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  color: #fff;
-  background: rgba(30, 20, 22, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 50%;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.3s ease;
-}
-
-.cc-settings:hover,
-.cc-settings:focus-visible {
-  background: var(--brand, #b76e79);
-  transform: translateY(-2px);
-}
-
-.cc-settings svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 @media (min-width: 768px) {
@@ -517,22 +481,35 @@ p + p {
     padding: 1.2rem 1.6rem;
   }
 
+  .cc-title {
+    font-size: 1.35rem;
+  }
+
+  .cc-desc {
+    font-size: 0.86rem;
+    line-height: 1.65;
+  }
+
   .cc-text {
     flex: 1 1 auto;
   }
 
   .cc-actions {
     flex: 0 0 auto;
-    flex-direction: row;
   }
 
   .cc-btn {
     flex: 0 0 auto;
+    padding: 0.85rem 1.4rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
     white-space: nowrap;
   }
 }
 
-/* Külső tartalom (pl. Google Térkép) helyőrzője hozzájárulásig */
+/* Külső tartalom (pl. Google Térkép) helyőrzője hozzájárulásig.
+   A helyőrző a normál folyásban van, így a tartalma sosem vágódik le;
+   az iframe csak aktiválás után tölti ki a (az oldal által megadott magasságú) dobozt. */
 .consent-embed {
   position: relative;
 }
@@ -546,14 +523,13 @@ p + p {
 }
 
 .consent-placeholder {
-  position: absolute;
-  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.9rem;
-  padding: 1.5rem;
+  min-height: 320px;
+  padding: 1.5rem 1.25rem;
   text-align: center;
   color: #67575a;
   background:
@@ -603,8 +579,181 @@ p + p {
 }
 
 .consent-placeholder .consent-alt {
+  display: inline-block;
+  padding: 0.5rem 0;
   font-size: 0.82rem;
   color: var(--brand, #b76e79);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* 7. Mobil optimalizálás és közös lábléc ---------------------------------- */
+/* A fejléc szabályai az oldalak saját <style> blokkja után is érvényesüljenek (nagyobb specificitás) */
+@media (max-width: 480px) {
+  html .site-header .header-inner {
+    padding: 1rem 1rem;
+  }
+
+  html .site-header.is-scrolled .header-inner {
+    padding-block: 0.6rem;
+  }
+
+  html .site-header .logo {
+    padding: 0.5rem 0;
+    font-size: 1.15rem;
+    letter-spacing: 0.14em;
+    word-spacing: -0.15em;
+    white-space: nowrap;
+  }
+
+  /* Hero gombok: egymás alatt, azonos szélességben */
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: min(100%, 320px);
+    margin-inline: auto;
+  }
+
+  .hero-actions .btn {
+    padding: 0.95rem 1rem;
+    text-align: center;
+  }
+
+  .services-more .btn {
+    padding-inline: 1.2rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (max-width: 360px) {
+  html .site-header .logo {
+    font-size: 1.02rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* Közös lábléc az aloldalakon (a főoldalnak saját, bővebb lábléca van) */
+.mini-footer {
+  background: #1c1517;
+  color: #d9cfd1;
+  font-family: var(--font-body, "Montserrat", system-ui, sans-serif);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.mini-footer__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2.25rem 1.25rem 1.5rem;
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.mini-footer a {
+  color: #d9cfd1;
+  transition: color 0.3s ease;
+}
+
+.mini-footer a:hover,
+.mini-footer a:focus-visible {
+  color: #fff;
+}
+
+.mini-footer__logo {
+  display: inline-block;
+  padding: 0.5rem 0;
+  font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.35rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.mini-footer__logo span {
+  color: var(--brand, #b76e79);
+}
+
+.mini-footer address {
+  font-style: normal;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.mini-footer address a {
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+
+.mini-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mini-footer__links a {
+  display: inline-block;
+  padding: 0.65rem 0;
+}
+
+.mini-footer__copy {
+  margin: 0;
+  padding-top: 1.25rem;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.78rem;
+  color: #a99ea1;
+}
+
+@media (min-width: 768px) {
+  .mini-footer__inner {
+    grid-template-columns: 1fr auto 1fr;
+    justify-items: stretch;
+    align-items: center;
+    text-align: left;
+    padding-inline: 2rem;
+  }
+
+  .mini-footer__links {
+    justify-content: flex-end;
+  }
+
+  .mini-footer address {
+    text-align: center;
+  }
+
+  .mini-footer__copy {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+}
+
+/* Főoldali lábléc: könnyebben megérinthető hivatkozások */
+.site-footer .footer-col li a,
+.site-footer .footer-bottom a {
+  display: inline-block;
+  padding: 0.4rem 0;
+}
+
+/* Adatkezelési tájékoztató tartalomjegyzék: megfelelő érintési felület */
+.toc a {
+  display: block;
+  padding: 0.3rem 0;
+}
+
+/* Záró sáv gombjai telefonon: egymás alatt, teljes szélességben */
+@media (max-width: 480px) {
+  .cta-actions {
+    width: 100%;
+  }
+
+  .cta-actions .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
 }

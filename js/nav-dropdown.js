@@ -15,7 +15,7 @@
 
   items.forEach(function (item) {
     var toggle = item.querySelector('.dropdown-toggle');
-
+    setOpen(item, false); // alapból mindig csukva indul
     toggle.addEventListener('click', function () {
       var open = toggle.getAttribute('aria-expanded') !== 'true';
       closeAll(item);
@@ -44,6 +44,13 @@
   if (nav) {
     nav.addEventListener('click', function (e) {
       if (e.target.closest('.dropdown a')) closeAll();
+    });
+  }
+
+  var burger = document.querySelector('.nav-toggle');
+  if (burger) {
+    burger.addEventListener('click', function () {
+      if (burger.getAttribute('aria-expanded') !== 'true') closeAll();
     });
   }
 })();

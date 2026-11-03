@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
   <style>
     :root{--brand:#B76E79;--ink:#fff;--text:#2b2224;--muted:#67575a;--card:#fff;--line:rgba(183,110,121,.18)}
     *{box-sizing:border-box}
@@ -47,11 +47,11 @@
     .hero h1{margin:0 0 1rem;color:#fff;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.2rem,5.5vw,4rem);line-height:1.08}
     .hero p{max-width:720px;margin:0;line-height:1.8;color:rgba(255,255,255,.92)}
 
-    .doc-wrap{max-width:900px;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1.25rem,4vw,3rem) 4rem}
-    .doc{background:var(--card);border:1px solid var(--line);box-shadow:0 12px 36px rgba(70,45,51,.08);padding:clamp(1.4rem,4vw,3rem)}
+    .doc-wrap{max-width:900px;margin:0 auto;padding:clamp(1.5rem,5vw,4rem) clamp(.75rem,4vw,3rem) 3rem}
+    .doc{background:var(--card);border:1px solid var(--line);box-shadow:0 12px 36px rgba(70,45,51,.08);padding:clamp(1.1rem,4vw,3rem)}
     .updated{margin:0 0 1.6rem;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#8b767b}
 
-    .toc{margin:0 0 2.4rem;padding:1.2rem 1.4rem;background:#faf4f3;border:1px solid var(--line)}
+    .toc{margin:0 0 2.4rem;padding:1rem 1rem;background:#faf4f3;border:1px solid var(--line)}
     .toc h2{margin:0 0 .6rem;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.4rem}
     .toc ol{margin:0;padding-left:1.2rem;columns:1;column-gap:2rem}
     @media(min-width:700px){.toc ol{columns:2}}
@@ -217,7 +217,7 @@
           <p>A <a class="inline" href="kapcsolat.html">Kapcsolat</a> oldalon beágyazott Google Térkép található. Hozzájárulásáig a térkép helyén csak egy tájékoztató felület látszik, a Google szervereivel nem jön létre kapcsolat. A térkép betöltésekor a Google megkapja az Ön IP-címét és a böngészőjének adatait, és sütiket helyezhet el. Jogalap: az Ön hozzájárulása (GDPR 6. cikk (1) bekezdés a) pont). Ha nem járul hozzá, a térkép betöltése nélkül is megnyithatja a címet a Google Térképen egy külön hivatkozással.</p>
 
           <h3>Hozzájárulás módosítása és visszavonása</h3>
-          <p>Döntését bármikor módosíthatja vagy visszavonhatja: az oldal bal alsó sarkában lévő süti-ikonra kattintva, illetve a főoldal láblécében található „Süti beállítások” hivatkozással, vagy az alábbi gombbal. A visszavonás nem érinti a visszavonás előtti adatkezelés jogszerűségét. A böngészője beállításaiban a sütiket bármikor törölheti vagy letilthatja.</p>
+          <p>Döntését bármikor módosíthatja vagy visszavonhatja az oldalak alján található „Süti beállítások” hivatkozással vagy az alábbi gombbal. A visszavonás nem érinti a visszavonás előtti adatkezelés jogszerűségét. A böngészője beállításaiban a sütiket bármikor törölheti vagy letilthatja.</p>
           <p><button type="button" class="btn" data-cookie-settings style="border-color:var(--brand);color:var(--brand)">Süti beállítások megnyitása</button></p>
         </section>
 
@@ -272,6 +272,21 @@
       </div>
     </section>
   </main>
+  <footer class="mini-footer">
+    <div class="mini-footer__inner">
+      <a href="index.html#hero" class="mini-footer__logo" aria-label="GMS Kozmetika – főoldal">GMS<span>.</span> Kozmetika</a>
+      <address>
+        <span>5000 Szolnok, Mária utca 8.</span>
+        <a href="tel:+36702359765">+36 70 235 9765</a>
+      </address>
+      <ul class="mini-footer__links">
+        <li><a href="impresszum.html">Impresszum</a></li>
+        <li><a href="adatkezelesi-tajekoztato.html">Adatkezelési tájékoztató</a></li>
+        <li><a href="#" data-cookie-settings>Süti beállítások</a></li>
+      </ul>
+      <p class="mini-footer__copy">&copy; 2026 GMS Kozmetika – Erős Krisztina e.v. Minden jog fenntartva.</p>
+    </div>
+  </footer>
 
   <script>
     (function () {
@@ -312,7 +327,7 @@
       });
     })();
   </script>
-  <script src="js/nav-dropdown.js" defer></script>
-  <script src="js/cookie-consent.js" defer></script>
+  <script src="js/nav-dropdown.js?v=2" defer></script>
+  <script src="js/cookie-consent.js?v=2" defer></script>
 </body>
 </html>

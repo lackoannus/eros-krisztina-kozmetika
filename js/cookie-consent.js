@@ -17,7 +17,6 @@
   };
 
   var banner = null;
-  var settingsBtn = null;
   var gaLoaded = false;
 
   /* ---------- Tárolás ---------- */
@@ -160,8 +159,8 @@
 
     var p = el('p', 'cc-desc');
     p.appendChild(document.createTextNode(
-      'A működéshez szükséges sütik mindig aktívak. Az „Elfogadom” gombbal hozzájárul a statisztikai célú ' +
-      'Google Analytics használatához és a Google Térkép megjelenítéséhez is. A döntést bármikor módosíthatja. '
+      'A működéshez szükséges sütik mindig aktívak. Az „Elfogadom” gombbal a Google Analytics és a Google Térkép ' +
+      'használatához is hozzájárul; a döntést az oldal alján bármikor módosíthatja. '
     ));
     var link = el('a', 'cc-link', 'Adatkezelési tájékoztató');
     link.href = CONFIG.privacyUrl;
@@ -185,22 +184,8 @@
     reject.addEventListener('click', function () { decide(false, false); });
   }
 
-  function buildSettingsButton() {
-    settingsBtn = el('button', 'cc-settings');
-    settingsBtn.type = 'button';
-    settingsBtn.setAttribute('aria-label', 'Süti beállítások módosítása');
-    settingsBtn.setAttribute('title', 'Süti beállítások');
-    settingsBtn.innerHTML =
-      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5z"/>' +
-      '<circle cx="9" cy="10" r="1"/><circle cx="14" cy="15" r="1"/><circle cx="8" cy="15" r="1"/></svg>';
-    settingsBtn.hidden = true;
-    settingsBtn.addEventListener('click', function () { showBanner(true); });
-    document.body.appendChild(settingsBtn);
-  }
-
   function showBanner(focus) {
     banner.hidden = false;
-    settingsBtn.hidden = true;
     // rövid késleltetéssel, hogy a belépő animáció lefusson (háttérben lévő fülön is megbízható)
     window.setTimeout(function () { banner.classList.add('is-visible'); }, 30);
     if (focus) {
@@ -212,7 +197,6 @@
   function hideBanner() {
     banner.classList.remove('is-visible');
     banner.hidden = true;
-    settingsBtn.hidden = false;
   }
 
   function decide(analytics, maps) {
@@ -224,12 +208,12 @@
   /* ---------- Indítás ---------- */
   function init() {
     buildBanner();
-    buildSettingsButton();
 
+    // Döntés után a sáv nem jelenik meg újra; a beállítás a láblécben lévő
+    // "Süti beállítások" hivatkozással (data-cookie-settings) nyitható meg.
     var consent = getConsent();
     if (consent) {
       applyConsent(consent);
-      settingsBtn.hidden = false;
     } else {
       deactivateMaps();
       showBanner(false);

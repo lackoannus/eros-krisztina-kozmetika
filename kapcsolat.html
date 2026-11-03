@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
   <style>
     :root{--brand:#B76E79;--ink:#fff;--text:#2b2224;--muted:#67575a;--card:#fff;--line:rgba(183,110,121,.18)}
     *{box-sizing:border-box}
@@ -68,9 +68,10 @@
     .hours span:last-child{color:var(--text);font-weight:500}
 
     .map-card{background:var(--card);border:1px solid var(--line);box-shadow:0 10px 28px rgba(70,45,51,.08);display:flex;flex-direction:column}
-    .map-frame{position:relative;min-height:340px;aspect-ratio:4/3;background:#eee}
-    .map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-    @media(min-width:900px){.map-frame{aspect-ratio:auto;min-height:520px}}
+    .map-frame{position:relative;background:#eee}
+    .map-frame .consent-placeholder{min-height:340px}
+    .map-frame.is-active{height:clamp(320px,75vw,480px)}
+    @media(min-width:900px){.map-frame .consent-placeholder{min-height:520px}.map-frame.is-active{height:520px}}
     .map-foot{padding:1.1rem 1.3rem;display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center;justify-content:space-between}
     .map-foot p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.6}
 
@@ -223,6 +224,21 @@
       </div>
     </section>
   </main>
+  <footer class="mini-footer">
+    <div class="mini-footer__inner">
+      <a href="index.html#hero" class="mini-footer__logo" aria-label="GMS Kozmetika – főoldal">GMS<span>.</span> Kozmetika</a>
+      <address>
+        <span>5000 Szolnok, Mária utca 8.</span>
+        <a href="tel:+36702359765">+36 70 235 9765</a>
+      </address>
+      <ul class="mini-footer__links">
+        <li><a href="impresszum.html">Impresszum</a></li>
+        <li><a href="adatkezelesi-tajekoztato.html">Adatkezelési tájékoztató</a></li>
+        <li><a href="#" data-cookie-settings>Süti beállítások</a></li>
+      </ul>
+      <p class="mini-footer__copy">&copy; 2026 GMS Kozmetika – Erős Krisztina e.v. Minden jog fenntartva.</p>
+    </div>
+  </footer>
 
   <script>
     (function () {
@@ -263,7 +279,7 @@
       });
     })();
   </script>
-  <script src="js/nav-dropdown.js" defer></script>
-  <script src="js/cookie-consent.js" defer></script>
+  <script src="js/nav-dropdown.js?v=2" defer></script>
+  <script src="js/cookie-consent.js?v=2" defer></script>
 </body>
 </html>
