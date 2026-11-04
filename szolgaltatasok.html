@@ -322,6 +322,53 @@
       .service-card strong {
         color: #4b383d;
       }
+      .services--first {
+        padding-bottom: 1.5rem;
+      }
+      .services--more {
+        padding-top: 1.5rem;
+      }
+      .hair-removal-guide {
+        padding: 1.5rem clamp(1.25rem, 4vw, 3rem);
+        background: #f0e5e4;
+      }
+      .hair-removal-guide__inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: clamp(1.5rem, 4vw, 3rem);
+        border-left: 3px solid var(--brand);
+        background: rgba(255, 255, 255, 0.72);
+        scroll-margin-top: 100px;
+      }
+      .hair-removal-guide__label {
+        margin: 0 0 0.65rem;
+        color: #8b5a63;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .hair-removal-guide h2 {
+        margin: 0 0 1.25rem;
+        color: var(--text);
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+        font-weight: 600;
+        line-height: 1.15;
+      }
+      .hair-removal-guide p {
+        max-width: 880px;
+        margin: 0 0 1rem;
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.85;
+      }
+      .hair-removal-guide p:last-child {
+        margin-bottom: 0;
+      }
+      .hair-removal-guide strong {
+        color: #4b383d;
+      }
       @media (min-width: 900px) {
         .service-card {
           grid-template-columns: var(--media-col) minmax(0, 1fr);
@@ -334,6 +381,11 @@
         }
         .service-content {
           padding: 2rem 2rem 2.1rem;
+        }
+      }
+      @media (max-width: 600px) {
+        .hair-removal-guide__inner {
+          padding: 1.35rem 1.1rem;
         }
       }
 
@@ -404,7 +456,7 @@
               >
             </li>
             <li><a href="arlista.html">Árlista</a></li>
-            <li><a href="index.html#about-and-products">Rólam</a></li>
+            <li><a href="rolam.html">Rólam</a></li>
             <li class="has-dropdown">
               <button
                 class="dropdown-toggle"
@@ -441,14 +493,14 @@
             <a href="#gyumolcssavas-arckezeles">Gyümölcssavas arckezelés</a>
             <a href="#dermoaktiv-peeling">Dermoaktív peeling</a>
             <a href="#hidroabrazio">Hidroabrázió</a>
-            <a href="#tartos-szortelenites-gyanta-vs-borotva"
-              >Gyanta vs. borotva</a
-            >
           </div>
         </div>
       </section>
 
-      <section class="services" aria-label="Szolgáltatások listája">
+      <section
+        class="services services--first"
+        aria-label="Szolgáltatások listája"
+      >
         <article class="service-card" id="tartos-szortelenites">
           <div class="service-media">
             <img
@@ -531,7 +583,74 @@
             </ul>
           </div>
         </article>
+      </section>
 
+      <section
+        class="hair-removal-guide"
+        aria-labelledby="hair-removal-guide-title"
+      >
+        <div
+          class="hair-removal-guide__inner"
+          id="tartos-szortelenites-gyanta-vs-borotva"
+        >
+          <p class="hair-removal-guide__label">
+            Hasznos tudnivaló a tartós szőrtelenítésről
+          </p>
+          <h2 id="hair-removal-guide-title">
+            Gyanta vagy borotva? Mindkettővel hatásos lehet
+          </h2>
+          <p>
+            <strong
+              >Gyanta vagy borotva után hatásosabb az E-light (IPL + RF)
+              tartós szőrtelenítés?</strong
+            >
+            Mindkettő egyformán hatásos.
+          </p>
+          <p>
+            Tapasztalatból: közel 20 éve dolgozom IPL technológiával, jelenleg
+            új E-light készülékkel (3. gép). Meglévő és új vendégekkel is
+            nagyon jó eredmények születtek gyantázás és/vagy borotva utáni
+            villantásnál is. Az új gép bevezetését 1 napos elméleti és
+            gyakorlati oktatás előzte meg.
+          </p>
+          <p>
+            Ha eddig gyantáztattál, <strong>nem kell leborotválnod</strong> a
+            kezelendő felületet.
+          </p>
+          <p>
+            Az IPL + RF a szelektív fototermolízis elvén működik: a leadott
+            villanás során a fényenergia a szőrszál melaninjában nyelődik el,
+            majd a szőr mint vezető továbbítja azt a szőrtüsző gyökeréhez. Itt
+            a mátrixsejteket (az új szőrszálak képzéséért felelős osztódó
+            sejteket) károsítja, a fehérje kicsapódik kb. 60–70 °C-on, így a
+            tüsző nem tud életképes, vastag és sötét új szőrszálat létrehozni.
+          </p>
+          <p>
+            <strong>E-light technológia:</strong> az IPL és az RF kombinációja
+            alacsonyabb energiaszint mellett is hatékonyabb eredményt ad. Az
+            optikai és elektromos pulzus együtt nagyobb, fókuszáltabb
+            termo-hatást biztosít a célterületen, miközben csökken az égés és
+            a káros mellékhatások kockázata.
+          </p>
+          <p>
+            Az RF energia melanin hiányában is képes felmelegíteni a
+            szőrtüszőt és a gyökeret, ezért kevésbé bőrtípus-függő, és főleg
+            barnult bőrnél is kisebb sérülési kockázatot jelenthet. Emellett
+            kedvező hatású lehet ránccsökkentés, bőrfeszesítés és
+            bőrfiatalítás terén is.
+          </p>
+          <p>
+            Összességében ez jobb eredményeket, nagyobb vendégkomfortot és
+            magasabb biztonságot jelenthet, miközben a kezelési eredmények is
+            jobban tervezhetők.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="services services--more"
+        aria-label="További szolgáltatások"
+      >
         <article class="service-card" id="gyumolcssavas-arckezeles">
           <div class="service-media">
             <img
@@ -639,69 +758,6 @@
           </div>
         </article>
 
-        <article
-          class="service-card"
-          id="tartos-szortelenites-gyanta-vs-borotva"
-        >
-          <div class="service-media">
-            <img
-              src="https://images.unsplash.com/photo-1559599101-f09722fb4948?auto=format&fit=crop&w=1200&q=80"
-              alt="E-light technológiás tartós szőrtelenítés"
-              loading="lazy"
-            />
-          </div>
-          <div class="service-content">
-            <h2>Tartós szőrtelenítés – gyanta vs. borotva</h2>
-            <div class="meta">
-              E-light (IPL + RF) tapasztalat alapú tájékoztató
-            </div>
-            <p>
-              <strong
-                >Gyanta vagy borotva után hatásosabb az E-light (IPL + RF)
-                tartós szőrtelenítés?</strong
-              >
-              Mindkettő egyformán hatásos.
-            </p>
-            <p>
-              Tapasztalatból: közel 20 éve dolgozom IPL technológiával, jelenleg
-              új E-light készülékkel (3. gép). Meglévő és új vendégekkel is
-              nagyon jó eredmények születtek gyantázás és/vagy borotva utáni
-              villantásnál is. Az új gép bevezetését 1 napos elméleti és
-              gyakorlati oktatás előzte meg.
-            </p>
-            <p>
-              Ha eddig gyantáztattál, <strong>nem kell leborotválnod</strong> a
-              kezelendő felületet.
-            </p>
-            <p>
-              Az IPL + RF a szelektív fototermolízis elvén működik: a leadott
-              villanás során a fényenergia a szőrszál melaninjában nyelődik el,
-              majd a szőr mint vezető továbbítja azt a szőrtüsző gyökeréhez. Itt
-              a mátrixsejteket (az új szőrszálak képzéséért felelős osztódó
-              sejteket) károsítja, a fehérje kicsapódik kb. 60–70 °C-on, így a
-              tüsző nem tud életképes, vastag és sötét új szőrszálat létrehozni.
-            </p>
-            <p>
-              <strong>E-light technológia:</strong> az IPL és az RF kombinációja
-              alacsonyabb energiaszint mellett is hatékonyabb eredményt ad. Az
-              optikai és elektromos pulzus együtt nagyobb, fókuszáltabb
-              termo-hatást biztosít a célterületen, miközben csökken az égés és
-              a káros mellékhatások kockázata.
-            </p>
-            <p>
-              Az RF energia melanin hiányában is képes felmelegíteni a
-              szőrtüszőt és a gyökeret, ezért kevésbé bőrtípus-függő, és főleg
-              barnult bőrnél is kisebb sérülési kockázatot jelenthet. Emellett
-              kedvező hatású lehet ránccsökkentés, bőrfeszesítés és
-              bőrfiatalítás terén is.
-            </p>
-            <p>
-              Összességében ez jobb eredményeket, nagyobb vendégkomfortot és
-              magasabb biztonságot jelenthet, miközben a kezelési eredmények is
-              jobban tervezhetők.
-            </p>
-          </div>
-        </article>
       </section>
 
       <section class="cta-wrap" aria-label="Időpontfoglalás">
@@ -723,6 +779,7 @@
       <address>
         <span>5000 Szolnok, Mária utca 8.</span>
         <a href="tel:+36702359765">+36 70 235 9765</a>
+        <a href="mailto:krisztina.eros80@gmail.com">krisztina.eros80@gmail.com</a>
       </address>
       <ul class="mini-footer__links">
         <li><a href="impresszum.html">Impresszum</a></li>
