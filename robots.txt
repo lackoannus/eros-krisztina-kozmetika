@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: az example.hu helyére a végleges domain kerüljön
+Sitemap: https://www.example.hu/sitemap.xml

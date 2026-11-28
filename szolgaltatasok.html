@@ -1,786 +1,412 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hu">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Szolgáltatások | GMS Kozmetika</title>
-    <meta
-      name="description"
-      content="A GMS Kozmetika szolgáltatásai: tartós szőrtelenítés SHR + E-light technológiával, valamint gyümölcssavas arckezelés LGMP dermoaktív peelinggel."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/style.css?v=2" />
-    <style>
-      :root {
-        --brand: #b76e79;
-        --ink: #fff;
-        --text: #2b2224;
-        --muted: #6b5a5d;
-        --bg: #f8f3f2;
-        --card: #fff;
-        --line: rgba(183, 110, 121, 0.18);
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        font-family: "Montserrat", sans-serif;
-        color: var(--text);
-        background: linear-gradient(180deg, #fdfafa 0%, #f7efee 100%);
-      }
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Szolgáltatások – tartós szőrtelenítés, arckezelések Szolnokon | Erős Krisztina Kozmetika</title>
+  <meta name="description" content="Erős Krisztina Kozmetika, Szolnok: SHR + E-light tartós szőrtelenítés, hagyományos arckezelés GMS és MEI termékekkel, gyümölcssavas arckezelés, dermoaktív peeling, hidroabrázió, szem- és szempillafestés.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#B76E79">
+  <link rel="canonical" href="https://www.example.hu/szolgaltatasok.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-      .site-header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        z-index: 1000;
-        background: transparent;
-      }
-      .site-header::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: rgba(255, 255, 255, 0);
-        backdrop-filter: blur(0);
-        -webkit-backdrop-filter: blur(0);
-        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
-        transition: all 0.4s ease;
-        z-index: -1;
-      }
-      .site-header.is-scrolled::before {
-        background: rgba(30, 20, 22, 0.55);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
-      }
-      .header-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        max-width: 1280px;
-        margin: 0 auto;
-        padding: 1.5rem clamp(1.25rem, 4vw, 3rem);
-        transition: padding 0.4s ease;
-      }
-      .site-header.is-scrolled .header-inner {
-        padding-block: 0.9rem;
-      }
-      .logo {
-        font-family: "Cormorant Garamond", serif;
-        font-size: 1.6rem;
-        font-weight: 500;
-        letter-spacing: 0.28em;
-        text-transform: uppercase;
-        color: var(--ink);
-        position: relative;
-        z-index: 1002;
-      }
-      .logo span {
-        color: var(--brand);
-      }
-      .nav-list {
-        display: flex;
-        gap: clamp(1.5rem, 3vw, 3rem);
-        list-style: none;
-        margin: 0;
-        padding: 0;
-      }
-      .nav-list a {
-        color: var(--ink);
-        font-size: 0.78rem;
-        font-weight: 400;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        padding: 0.4rem 0;
-        background: linear-gradient(var(--brand), var(--brand)) left bottom/0
-          1px no-repeat;
-        transition: background-size 0.3s ease-in-out;
-      }
-      .nav-list a:hover,
-      .nav-list a:focus-visible,
-      .nav-list a[aria-current="page"] {
-        background-size: 100% 1px;
-      }
-      .nav-toggle {
-        display: none;
-        position: relative;
-        z-index: 1002;
-        width: 44px;
-        height: 44px;
-        background: none;
-        border: 0;
-        cursor: pointer;
-      }
-      .nav-toggle span {
-        position: absolute;
-        left: 10px;
-        width: 24px;
-        height: 1.5px;
-        background: var(--ink);
-        transition:
-          transform 0.4s ease,
-          opacity 0.3s ease,
-          top 0.4s ease;
-      }
-      .nav-toggle span:nth-child(1) {
-        top: 15px;
-      }
-      .nav-toggle span:nth-child(2) {
-        top: 21px;
-      }
-      .nav-toggle span:nth-child(3) {
-        top: 27px;
-      }
-      .nav-toggle[aria-expanded="true"] span:nth-child(1) {
-        top: 21px;
-        transform: rotate(45deg);
-      }
-      .nav-toggle[aria-expanded="true"] span:nth-child(2) {
-        opacity: 0;
-      }
-      .nav-toggle[aria-expanded="true"] span:nth-child(3) {
-        top: 21px;
-        transform: rotate(-45deg);
-      }
-      @media (max-width: 768px) {
-        .nav-toggle {
-          display: block;
-        }
-        .site-nav {
-          position: fixed;
-          top: 0;
-          right: 0;
-          height: 100vh;
-          height: 100dvh;
-          width: min(80vw, 360px);
-          background: rgba(30, 20, 22, 0.96);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          transform: translateX(100%);
-          visibility: hidden;
-          transition:
-            transform 0.5s cubic-bezier(0.77, 0, 0.18, 1),
-            visibility 0s 0.5s;
-          z-index: 1001;
-        }
-        .site-nav.is-open {
-          transform: translateX(0);
-          visibility: visible;
-          transition: transform 0.5s cubic-bezier(0.77, 0, 0.18, 1);
-        }
-        .nav-list {
-          flex-direction: column;
-          align-items: center;
-          gap: 2rem;
-        }
-        .nav-list a {
-          font-size: 0.95rem;
-        }
-      }
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:site_name" content="Erős Krisztina Kozmetika">
+  <meta property="og:title" content="Szolgáltatások | Erős Krisztina Kozmetika, Szolnok">
+  <meta property="og:description" content="Tartós szőrtelenítés, arckezelések GMS és MEI termékekkel, savas hámlasztás, hidroabrázió, szem- és szempillafestés Szolnok belvárosában.">
+  <meta property="og:url" content="https://www.example.hu/szolgaltatasok.html">
+  <meta property="og:image" content="https://www.example.hu/foto/web/og-eros-krisztina-kozmetika.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-      main {
-        padding-top: 0;
-      }
-      .hero {
-        position: relative;
-        min-height: 52vh;
-        display: flex;
-        align-items: flex-end;
-        color: #fff;
-        padding: 7rem clamp(1.25rem, 4vw, 3rem) 4rem;
-        background: #3b2d31
-          url("https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1800&q=80")
-          center/cover no-repeat;
-      }
-      .hero::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          180deg,
-          rgba(24, 14, 16, 0.58) 0%,
-          rgba(24, 14, 16, 0.78) 100%
-        );
-      }
-      .hero-inner {
-        position: relative;
-        max-width: 1120px;
-        width: 100%;
-        margin: 0 auto;
-      }
-      .hero h1 {
-        margin: 0 0 1rem;
-        color: #fff;
-        font-family: "Cormorant Garamond", serif;
-        font-weight: 500;
-        font-size: clamp(2.2rem, 6vw, 4.6rem);
-        line-height: 1.05;
-      }
-      .hero p {
-        max-width: 800px;
-        margin: 0;
-        line-height: 1.8;
-        color: rgba(255, 255, 255, 0.92);
-      }
-      .quick-nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.7rem;
-        margin-top: 1.7rem;
-      }
-      .quick-nav a {
-        font-size: 0.75rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        border: 1px solid rgba(255, 255, 255, 0.45);
-        padding: 0.55rem 0.8rem;
-        transition: all 0.3s ease;
-      }
-      .quick-nav a:hover,
-      .quick-nav a:focus-visible {
-        background: var(--brand);
-        border-color: var(--brand);
-      }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/aloldal.css?v=1">
+  <link rel="stylesheet" href="css/szolgaltatasok.css?v=1">
+</head>
+<body>
+  <header class="site-header" id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="Erős Krisztina Kozmetika – főoldal">Erős Krisztina<span>Kozmetika</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü megnyitása">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Főmenü">
+        <ul class="nav-list">
+          <li><a href="szolgaltatasok.html" aria-current="page">Szolgáltatások</a></li>
+          <li><a href="arlista.html">Árlista</a></li>
+          <li><a href="rolam.html">Rólam</a></li>
+          <li class="has-dropdown">
+            <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="products-menu">Termékek</button>
+            <ul class="dropdown" id="products-menu">
+              <li><a href="mei.html">MEI</a></li>
+              <li><a href="gms.html">GMS</a></li>
+            </ul>
+          </li>
+          <li><a href="galeria.html">Galéria</a></li>
+          <li><a href="kapcsolat.html">Kapcsolat</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-      /* Kártya: kép-szöveg arány.
-       Alapértelmezett képoszlop: --media-col (asztali nézeten). Kártyánként felülírható:
-       <article class="service-card" style="--media-col:30%">  (a kép szélessége; a maradék a szövegé) */
-      .services {
-        max-width: 1180px;
-        margin: 0 auto;
-        padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem) 5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1.4rem;
-      }
-      .service-card {
-        --media-col: 38%;
-        background: var(--card);
-        border: 1px solid var(--line);
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        box-shadow: 0 12px 36px rgba(70, 45, 51, 0.08);
-        scroll-margin-top: 100px;
-      }
-      .service-media {
-        align-self: start;
-        background: #f3ebea;
-        line-height: 0;
-      }
-      .service-media img {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-      .service-content {
-        min-width: 0;
-        padding: 1.5rem 1.2rem 1.7rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.95rem;
-        overflow-wrap: anywhere;
-      }
-      .service-card h2 {
-        margin: 0;
-        font-family: "Cormorant Garamond", serif;
-        font-weight: 600;
-        font-size: clamp(1.7rem, 3vw, 2.3rem);
-      }
-      .meta {
-        font-size: 0.76rem;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: #8b767b;
-      }
-      .service-card p {
-        margin: 0;
-        color: var(--muted);
-        line-height: 1.8;
-        font-size: 0.96rem;
-      }
-      .service-card ul {
-        margin: 0;
-        padding-left: 1.1rem;
-        color: var(--muted);
-      }
-      .service-card li {
-        margin: 0.38rem 0;
-        line-height: 1.7;
-      }
-      .service-card strong {
-        color: #4b383d;
-      }
-      @media (min-width: 900px) {
-        .service-card {
-          grid-template-columns: var(--media-col) minmax(0, 1fr);
-        }
-        .service-card:nth-child(even) {
-          grid-template-columns: minmax(0, 1fr) var(--media-col);
-        }
-        .service-card:nth-child(even) .service-media {
-          order: 2;
-        }
-        .service-content {
-          padding: 2rem 2rem 2.1rem;
-        }
-      }
-
-      .cta-wrap {
-        max-width: 1180px;
-        margin: 0 auto;
-        padding: 0 clamp(1.25rem, 4vw, 3rem) 4.5rem;
-      }
-      .cta {
-        background: #1f1719;
-        color: #fff;
-        padding: 2rem;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .cta p {
-        margin: 0;
-        line-height: 1.7;
-        color: #f0e9eb;
-      }
-      .cta-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.8rem;
-      }
-      .btn {
-        display: inline-block;
-        border: 1px solid #fff;
-        padding: 0.75rem 1.25rem;
-        font-size: 0.82rem;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        transition: all 0.3s ease;
-      }
-      .btn:hover,
-      .btn:focus-visible {
-        background: var(--brand);
-        border-color: var(--brand);
-      }
-    </style>
-  </head>
-  <body>
-    <header class="site-header" id="header">
-      <div class="header-inner">
-        <a
-          href="index.html#hero"
-          class="logo"
-          aria-label="GMS Kozmetika – főoldal"
-          >GMS<span>.</span> Kozmetika</a
-        >
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          aria-label="Menü megnyitása"
-        >
-          <span></span><span></span><span></span>
-        </button>
-        <nav class="site-nav" id="site-nav" aria-label="Főmenü">
-          <ul class="nav-list">
-            <li>
-              <a href="szolgaltatasok.html" aria-current="page"
-                >Szolgáltatások</a
-              >
-            </li>
-            <li><a href="arlista.html">Árlista</a></li>
-            <li><a href="index.html#about-and-products">Rólam</a></li>
-            <li class="has-dropdown">
-              <button
-                class="dropdown-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="products-menu"
-              >
-                Termékek
-              </button>
-              <ul class="dropdown" id="products-menu">
-                <li><a href="mei.html">MEI</a></li>
-                <li><a href="gms.html">GMS</a></li>
-              </ul>
-            </li>
-            <li><a href="index.html#galeria">Galéria</a></li>
-            <li><a href="kapcsolat.html">Kapcsolat</a></li>
-          </ul>
+  <main>
+    <!-- Hero: helykitöltő háttérkép, ide később egy kezelés közben készült fotó kerül -->
+    <section class="hero hero--szolgaltatasok" aria-labelledby="page-title">
+      <div class="hero-inner">
+        <p class="eyebrow">Erős Krisztina Kozmetika · Szolnok</p>
+        <h1 id="page-title">Szolgáltatások</h1>
+        <p>Kezeléseimet személyes bőrdiagnosztika előzi meg, így minden protokoll a bőrállapotához és céljaihoz igazodik. Itt röviden áttekintheti a fő szolgáltatásokat, lejjebb pedig részletesen olvashat róluk.</p>
+        <nav class="quick-nav" aria-label="Ugrás a szolgáltatásokhoz">
+          <a href="#tartos-szortelenites">Tartós szőrtelenítés</a>
+          <a href="#hagyomanyos-arckezeles">Hagyományos arckezelés</a>
+          <a href="#gyumolcssavas-arckezeles">Gyümölcssavas arckezelés</a>
+          <a href="#szem-es-szempillafestes">Szem- és szempillafestés</a>
+          <a href="#dermoaktiv-peeling">Dermoaktív peeling</a>
+          <a href="#hidroabrazio">Hidroabrázió</a>
         </nav>
       </div>
-    </header>
+    </section>
 
-    <main>
-      <section class="hero" aria-label="Szolgáltatások bevezető">
-        <div class="hero-inner">
-          <h1>Szolgáltatások</h1>
-          <p>
-            Kezeléseimet személyes bőrdiagnosztika előzi meg, így minden
-            protokoll a bőrállapotához és céljaihoz igazodik. Itt röviden
-            áttekintheti a fő szolgáltatásokat, lejjebb pedig részletesen
-            olvashat róluk.
-          </p>
-          <div class="quick-nav">
-            <a href="#tartos-szortelenites">Tartós szőrtelenítés</a>
-            <a href="#gyumolcssavas-arckezeles">Gyümölcssavas arckezelés</a>
-            <a href="#dermoaktiv-peeling">Dermoaktív peeling</a>
-            <a href="#hidroabrazio">Hidroabrázió</a>
-            <a href="#tartos-szortelenites-gyanta-vs-borotva"
-              >Gyanta vs. borotva</a
-            >
+    <!-- ===== ÁTTEKINTŐ KÁRTYÁK ===== -->
+    <section class="page-section overview" aria-labelledby="overview-title">
+      <div class="section-head section-head--center">
+        <p class="section-kicker">Áttekintés</p>
+        <h2 id="overview-title">Kezelések egy pillantással</h2>
+      </div>
+      <ul class="overview-grid">
+        <li class="overview-card">
+          <div class="media-placeholder overview-card__img" role="img" aria-label="Tartós szőrtelenítés – fotó hamarosan"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="7"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11.3 11.3l4.2 4.2M32.5 32.5l4.2 4.2M11.3 36.7l4.2-4.2M32.5 15.5l4.2-4.2"/></svg><span>Fotó hamarosan</span></div>
+          <div class="overview-card__body">
+            <span class="overview-card__num">01</span>
+            <h3>Tartós szőrtelenítés</h3>
+            <p>SHR fotoepiláció és E-light (IPL + RF) kombináció a gyorsabb, kíméletesebb és hatékonyabb eredményért.</p>
+            <a class="text-link" href="#tartos-szortelenites">Részletek</a>
+          </div>
+        </li>
+        <li class="overview-card">
+          <div class="media-placeholder overview-card__img" role="img" aria-label="Hagyományos arckezelés – fotó hamarosan"><svg viewBox="0 0 48 48"><path d="M24 40c-9-6-14-13-14-21a14 14 0 0 1 28 0c0 8-5 15-14 21z"/><path d="M24 40V20M24 28l-6-6M24 24l6-6"/></svg><span>Fotó hamarosan</span></div>
+          <div class="overview-card__body">
+            <span class="overview-card__num">02</span>
+            <h3>Hagyományos arckezelés</h3>
+            <p class="draft-text">Klasszikus, személyre szabott arcápolás GMS és MEI professzionális termékekkel – tisztítás, ápolás és feltöltődés egyben.</p>
+            <a class="text-link" href="#hagyomanyos-arckezeles">Részletek</a>
+          </div>
+        </li>
+        <li class="overview-card">
+          <div class="media-placeholder overview-card__img" role="img" aria-label="Gyümölcssavas arckezelés – fotó hamarosan"><svg viewBox="0 0 48 48"><path d="M19 6h10M21 6v12L10 38a3 3 0 0 0 2.6 4h22.8a3 3 0 0 0 2.6-4L27 18V6"/><path d="M15 30h18"/></svg><span>Fotó hamarosan</span></div>
+          <div class="overview-card__body">
+            <span class="overview-card__num">03</span>
+            <h3>Gyümölcssavas arckezelés</h3>
+            <p>LGMP dermoaktív peeling pH 1 formulával, látványos bőrmegújításhoz invazív eljárás nélkül.</p>
+            <a class="text-link" href="#gyumolcssavas-arckezeles">Részletek</a>
+          </div>
+        </li>
+        <li class="overview-card">
+          <div class="media-placeholder overview-card__img" role="img" aria-label="Szemöldök- és szempillafestés – fotó hamarosan"><svg viewBox="0 0 48 48"><path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="6"/><path d="M14 13l-2-4M24 11V7M34 13l2-4"/></svg><span>Fotó hamarosan</span></div>
+          <div class="overview-card__body">
+            <span class="overview-card__num">04</span>
+            <h3>Szem- és szempillafestés</h3>
+            <p class="draft-text">Szemöldök- és szempillafestés a kifejezőbb, ápolt tekintetért – reggelente smink nélkül is.</p>
+            <a class="text-link" href="#szem-es-szempillafestes">Részletek</a>
+          </div>
+        </li>
+        <li class="overview-card">
+          <div class="media-placeholder overview-card__img" role="img" aria-label="Dermoaktív peeling – fotó hamarosan"><svg viewBox="0 0 48 48"><rect x="16" y="14" width="16" height="28" rx="3"/><path d="M20 14V8h8v6M16 24h16"/></svg><span>Fotó hamarosan</span></div>
+          <div class="overview-card__body">
+            <span class="overview-card__num">05</span>
+            <h3>Dermoaktív peeling</h3>
+            <p>Alacsony pH és magas savkoncentráció: mélyebb hatás, személyre szabott savválasztás, komfortos bőrérzet.</p>
+            <a class="text-link" href="#dermoaktiv-peeling">Részletek</a>
+          </div>
+        </li>
+        <li class="overview-card">
+          <div class="media-placeholder overview-card__img" role="img" aria-label="Hidroabrázió – fotó hamarosan"><svg viewBox="0 0 48 48"><path d="M24 6c8 9 12 14 12 21a12 12 0 0 1-24 0c0-7 4-12 12-21z"/><path d="M18 28a6 6 0 0 0 6 6"/></svg><span>Fotó hamarosan</span></div>
+          <div class="overview-card__body">
+            <span class="overview-card__num">06</span>
+            <h3>Hidroabrázió</h3>
+            <p>Vízsugaras bőrcsiszolás mélytisztítással, sejtregeneráció-támogatással és célzott hatóanyag-bevitellel.</p>
+            <a class="text-link" href="#hidroabrazio">Részletek</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== RÉSZLETES LEÍRÁSOK ===== -->
+    <div class="services" aria-label="Szolgáltatások részletesen">
+
+      <!-- 01 TARTÓS SZŐRTELENÍTÉS (+ gyanta vs. borotva kiegészítés) -->
+      <article class="service" id="tartos-szortelenites" aria-labelledby="t-szortelenites">
+        <div class="service__media">
+          <img src="foto/web/kozmetikai-szalon-szolnok-termekek-es-gep-800.jpg" srcset="foto/web/kozmetikai-szalon-szolnok-termekek-es-gep-800.jpg 800w, foto/web/kozmetikai-szalon-szolnok-termekek-es-gep.jpg 1600w" sizes="(min-width: 960px) 440px, 100vw" width="800" height="600" alt="SHR és E-light tartós szőrtelenítő készülék a szalonban, Szolnok" class="service__img service__img--right" loading="lazy">
+        </div>
+        <div class="service__body">
+          <p class="service__eyebrow"><span>01</span> SHR + E-light technológia</p>
+          <h2 id="t-szortelenites">Tartós szőrtelenítés</h2>
+          <p class="service__lead">A készülék mágneses-optikai rendszere két részből áll. Az egyik a SHR fotoepiláció a gyors és fájdalommentes munkavégzéshez, a másik pedig a nagy teljesítményű E-light terápia, amely 2 energia (IPL és RF) erejét kombinálja a nagyobb hatékonyság érdekében.</p>
+
+          <h3 class="block-title">A SHR a következő technológiákat egyesíti:</h3>
+          <ul class="feature-grid">
+            <li class="feature">
+              <strong>AFT technológia</strong>
+              <span class="feature__sub">Advanced Fluorescence Technology</span>
+              <p>A speciálisan beépített szűrő nem engedi át az ultraibolya és infravörös sugarakat, amelyek elnyelik a bőr víztartalmát, fájdalmat és égést okozva.</p>
+            </li>
+            <li class="feature">
+              <strong>EDF technológia</strong>
+              <span class="feature__sub">Equally Distributed Fluence</span>
+              <p>Alacsony és állandó energiaszintet, valamint egyenletesen eloszló energiasűrűséget használ. A számos, alacsony energiájú fényimpulzus sokkal hatékonyabb, mint a magas és rövid energiaszintek.</p>
+            </li>
+            <li class="feature">
+              <strong>In Motion</strong>
+              <span class="feature__sub">mozgás közben</span>
+              <p>Magas hatékonysági szint a szöveten többször áthaladó energia miatt. Tartósan eltávolítja a világos szőrzet széles skáláját.</p>
+            </li>
+          </ul>
+
+          <div class="note">
+            <h3>E-light</h3>
+            <p>Bizonyított technológia minden bőrtípus kezelésére. Az IPL-lel (intenzív pulzáló fény) ellentétben itt a fény kétpólusú RF-fel (rádiófrekvencia) kombinálódik. E két technológia szinergiája lehetővé teszi a kívánt célstruktúrák (szőr, kapillárisok, foltok, akne, tág pórusok stb.) pontosabb célzását és az energia mélyebb behatolását. A technológia lényege abban áll, hogy a rádiófrekvencia előzetesen felmelegíti a célstruktúrákat, és ezáltal a fényenergiát a test vagy az arc kívánt területére irányítja. Kevesebb kezeléssel érhető el a kívánt hatás.</p>
+          </div>
+
+          <div class="note note--plain">
+            <h3>Mi az a SHR?</h3>
+            <p>A SHR jelentése „Super Hair Removal” (Szuper Gyors Epiláció) – új technológia, amelyet a szőrzet tartós eltávolítására használnak. A SHR az „inmotion” (mozgás közben) módszeren alapul, amely lehetővé teszi az epilációs terület pontosabb kezelését. A rendszer ötvözi a lézertechnológiát és a pulzáló fény módszerének előnyeit, gyakorlatilag fájdalommentes eredményt érve el. Ezen felül a SHR közvetlenül a bőrön keresztül hat azokra az őssejtekre, amelyek új szőrtüszőket hoznak létre.</p>
+          </div>
+
+          <h3 class="block-title">A SHR készülék előnyei:</h3>
+          <ul class="check-list">
+            <li>Nem invazív, fájdalommentes.</li>
+            <li><strong>Fájdalommentes:</strong> E-light és SHR technológiát használ. A kezelőfej folyamatosan és gyorsan, valamint egyes impulzusok formájában is képes impulzusokat kibocsátani.</li>
+            <li><strong>Biztonság:</strong> az E-light technológia hatékonyan elkerüli a vakító fény mellékhatásait, miközben csökkenti a munkavégzés bonyolultságát.</li>
+            <li><strong>Hatás:</strong> a kezelésre alkalmas páciensek köre széles, az azonnali hatás látványosabb, a hosszú távú eredmény pedig tartósabb.</li>
+          </ul>
+
+          <!-- Kiegészítés: gyanta vs. borotva -->
+          <section class="addon" id="tartos-szortelenites-gyanta-vs-borotva" aria-labelledby="t-gyanta-borotva">
+            <p class="addon__label">Kiegészítés · gyakori kérdés</p>
+            <h3 id="t-gyanta-borotva">Gyanta vs. borotva – E-light (IPL + RF) tapasztalat alapú tájékoztató</h3>
+            <p class="addon__question">Gyanta vagy borotva után hatásosabb az E-light (IPL + RF) tartós szőrtelenítés?</p>
+            <p class="addon__answer">Mindkettő egyformán hatásos.</p>
+            <p>Tapasztalatból: közel 20 éve dolgozom IPL technológiával, jelenleg új E-light készülékkel (3. gép). Meglévő és új vendégekkel is nagyon jó eredmények születtek gyantázás és/vagy borotva utáni villantásnál is. Az új gép bevezetését 1 napos elméleti és gyakorlati oktatás előzte meg.</p>
+            <p class="tip">Ha eddig gyantáztattál, <strong>nem kell leborotválnod</strong> a kezelendő felületet.</p>
+            <details class="more">
+              <summary>Hogyan működik az IPL + RF?</summary>
+              <p>Az IPL + RF a szelektív fototermolízis elvén működik: a leadott villanás során a fényenergia a szőrszál melaninjában nyelődik el, majd a szőr mint vezető továbbítja azt a szőrtüsző gyökeréhez. Itt a mátrixsejteket (az új szőrszálak képzéséért felelős osztódó sejteket) károsítja, a fehérje kicsapódik kb. 60–70 °C-on, így a tüsző nem tud életképes, vastag és sötét új szőrszálat létrehozni.</p>
+              <p><strong>E-light technológia:</strong> az IPL és az RF kombinációja alacsonyabb energiaszint mellett is hatékonyabb eredményt ad. Az optikai és elektromos pulzus együtt nagyobb, fókuszáltabb termo-hatást biztosít a célterületen, miközben csökken az égés és a káros mellékhatások kockázata.</p>
+              <p>Az RF energia melanin hiányában is képes felmelegíteni a szőrtüszőt és a gyökeret, ezért kevésbé bőrtípus-függő, és főleg barnult bőrnél is kisebb sérülési kockázatot jelenthet. Emellett kedvező hatású lehet ránccsökkentés, bőrfeszesítés és bőrfiatalítás terén is.</p>
+              <p>Összességében ez jobb eredményeket, nagyobb vendégkomfortot és magasabb biztonságot jelenthet, miközben a kezelési eredmények is jobban tervezhetők.</p>
+            </details>
+          </section>
+
+          <div class="service__actions">
+            <a class="btn btn--brand" href="arlista.html#tartos-szortelenites">Árak megtekintése</a>
+            <a class="btn btn--outline" href="tel:+36702359765">Időpontfoglalás</a>
           </div>
         </div>
-      </section>
+      </article>
 
-      <section class="services" aria-label="Szolgáltatások listája">
-        <article class="service-card" id="tartos-szortelenites">
-          <div class="service-media">
-            <img
-              src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=1200&q=80"
-              alt="Tartós szőrtelenítő kezelés közben"
-              loading="lazy"
-            />
-          </div>
-          <div class="service-content">
-            <h2>Tartós szőrtelenítés</h2>
-            <div class="meta">SHR + E-light technológia</div>
-            <p>
-              A készülék mágneses-optikai rendszere két részből áll. Az egyik a
-              SHR fotoepiláció a gyors és fájdalommentes munkavégzéshez, a másik
-              pedig a nagy teljesítményű E-light terápia, amely 2 energia (IPL
-              és RF) erejét kombinálja a nagyobb hatékonyság érdekében.
-            </p>
-            <p><strong>A SHR a következő technológiákat egyesíti:</strong></p>
-            <ul>
-              <li>
-                <strong
-                  >AFT technológia (Advanced Fluorescence Technology):</strong
-                >
-                a speciálisan beépített szűrő nem engedi át az ultraibolya és
-                infravörös sugarakat, amelyek elnyelik a bőr víztartalmát,
-                fájdalmat és égést okozva.
-              </li>
-              <li>
-                <strong>EDF technológia (Equally Distributed Fluence):</strong>
-                alacsony és állandó energiaszintet, valamint egyenletesen
-                eloszló energiasűrűséget használ. A számos, alacsony energiájú
-                fényimpulzus sokkal hatékonyabb, mint a magas és rövid
-                energiaszintek.
-              </li>
-              <li>
-                <strong>In Motion (mozgás közben):</strong> magas hatékonysági
-                szint a szöveten többször áthaladó energia miatt. Tartósan
-                eltávolítja a világos szőrzet széles skáláját.
-              </li>
-            </ul>
-            <p>
-              <strong>E-light:</strong> bizonyított technológia minden bőrtípus
-              kezelésére. Az IPL-lel (intenzív pulzáló fény) ellentétben itt a
-              fény kétpólusú RF-fel (rádiófrekvencia) kombinálódik. E két
-              technológia szinergiája lehetővé teszi a kívánt célstruktúrák
-              (szőr, kapillárisok, foltok, akne, tág pórusok stb.) pontosabb
-              célzását és az energia mélyebb behatolását. A technológia lényege
-              abban áll, hogy a rádiófrekvencia előzetesen felmelegíti a
-              célstruktúrákat, és ezáltal a fényenergiát a test vagy az arc
-              kívánt területére irányítja. Kevesebb kezeléssel érhető el a
-              kívánt hatás.
-            </p>
-            <p>
-              <strong>Mi az a SHR?</strong> A SHR jelentése "Super Hair Removal"
-              (Szuper Gyors Epiláció) – új technológia, amelyet a szőrzet tartós
-              eltávolítására használnak. A SHR az "inmotion" (mozgás közben)
-              módszeren alapul, amely lehetővé teszi az epilációs terület
-              pontosabb kezelését. A rendszer ötvözi a lézertechnológiát és a
-              pulzáló fény módszerének előnyeit, gyakorlatilag fájdalommentes
-              eredményt érve el. Ezen felül a SHR közvetlenül a bőrön keresztül
-              hat azokra az őssejtekre, amelyek új szőrtüszőket hoznak létre.
-            </p>
-            <p><strong>A SHR készülék előnyei:</strong></p>
-            <ul>
-              <li>Nem invazív, fájdalommentes.</li>
-              <li>
-                Fájdalommentes: E-light és SHR technológiát használ. A kezelőfej
-                folyamatosan és gyorsan, valamint egyes impulzusok formájában is
-                képes impulzusokat kibocsátani.
-              </li>
-              <li>
-                Biztonság: az E-light technológia hatékonyan elkerüli a vakító
-                fény mellékhatásait, miközben csökkenti a munkavégzés
-                bonyolultságát.
-              </li>
-              <li>
-                Hatás: a kezelésre alkalmas páciensek köre széles, az azonnali
-                hatás látványosabb, a hosszú távú eredmény pedig tartósabb.
-              </li>
-            </ul>
-          </div>
-        </article>
+      <!-- 02 HAGYOMÁNYOS ARCKEZELÉS (GMS + MEI) -->
+      <article class="service service--wide" id="hagyomanyos-arckezeles" aria-labelledby="t-hagyomanyos">
+        <div class="service__body">
+          <p class="service__eyebrow"><span>02</span> GMS és MEI termékekkel</p>
+          <h2 id="t-hagyomanyos">Hagyományos arckezelés</h2>
+          <p class="service__lead draft-text">A hagyományos arckezelés a bőr alapos, személyre szabott ápolása: tisztítás, hámlasztás, masszázs, pakolás és a bőrtípusnak megfelelő hatóanyagok bevitele. A kezelést két professzionális márka termékeivel végzem – a bőr aktuális állapota és az Ön céljai alapján közösen választjuk ki, melyik illik Önhöz jobban.</p>
 
-        <article class="service-card" id="gyumolcssavas-arckezeles">
-          <div class="service-media">
-            <img
-              src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=80"
-              alt="Gyümölcssavas arckezelés előkészítése"
-              loading="lazy"
-            />
-          </div>
-          <div class="service-content">
-            <h2>Gyümölcssavas arckezelés</h2>
-            <div class="meta">LGMP dermoaktív peeling • pH 1</div>
-            <p>
-              Nem minden peeling egyforma. Az LGMP dermoaktív peeling nem egy
-              „szimpla sav”.
-            </p>
-            <p>
-              <strong>Különlegessége:</strong> négy különböző sav összehangolt
-              kombinációjára épül.
-            </p>
-            <ul>
-              <li>Tejsav 20%</li>
-              <li>Mandulasav 15%</li>
-              <li>Glikolsav 15%</li>
-              <li>Piruvinsav 10%</li>
-            </ul>
-            <p>
-              Valódi bőrmegújítást indít el, még olyan nehezen kezelhető
-              problémák esetén is, mint:
-            </p>
-            <ul>
-              <li>fénykárosodott bőr</li>
-              <li>mély ráncok</li>
-              <li>pigmentfoltok</li>
-              <li>hegek</li>
-            </ul>
-            <p>
-              Ez a kezelés azoknak a vendégeknek szól, akik látványos eredményt
-              szeretnének, de nem szeretnének tűs vagy invazív eljárást.
-            </p>
-          </div>
-        </article>
+          <div class="brand-split">
+            <section class="brand-panel" aria-labelledby="t-arc-gms">
+              <img src="foto/web/gms-skin-unique-szerumok-800.jpg" srcset="foto/web/gms-skin-unique-szerumok-800.jpg 600w, foto/web/gms-skin-unique-szerumok.jpg 1200w" sizes="(min-width: 960px) 520px, 100vw" width="600" height="800" alt="GMS Skin Unique szérumok: Instant Lift, Bioriv-Age és Ultra-Hyal" class="brand-panel__img" loading="lazy">
+              <div class="brand-panel__body">
+                <p class="brand-panel__label">GMS Beauty</p>
+                <h3 id="t-arc-gms">Arckezelés GMS termékekkel</h3>
+                <p>Tudomány és természet a bőr szolgálatában: funkcionális hatóanyagok 99,7%-ban természetes és bio eredetű összetevőkből.</p>
+                <p class="draft-text">Célzott, hatóanyagban gazdag kezelések – akár érzékeny, akár érett, ápolásra szoruló a bőr.</p>
+                <h4>Választható kezelések</h4>
+                <ul class="check-list">
+                  <li>GMS arckezelés</li>
+                  <li>GMS peptid alapú anti-aging (öregedésgátló) kezelés</li>
+                  <li>GMS kezelés érzékeny bőrre</li>
+                </ul>
+                <a class="text-link" href="gms.html">A GMS termékekről</a>
+              </div>
+            </section>
 
-        <article class="service-card" id="dermoaktiv-peeling">
-          <div class="service-media">
-            <img
-              src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=80"
-              alt="Dermoaktív peeling kezelés a szalonban"
-              loading="lazy"
-            />
+            <section class="brand-panel brand-panel--mei" aria-labelledby="t-arc-mei">
+              <img src="foto/web/mei-superfood-arckezeles-termekek-800.jpg" srcset="foto/web/mei-superfood-arckezeles-termekek-800.jpg 800w, foto/web/mei-superfood-arckezeles-termekek.jpg 1600w" sizes="(min-width: 960px) 520px, 100vw" width="800" height="600" alt="MEI Superfood arckezelő termékek és natúr pakolások" class="brand-panel__img" loading="lazy">
+              <div class="brand-panel__body">
+                <p class="brand-panel__label">MEI fitokozmetikumok</p>
+                <h3 id="t-arc-mei">Arckezelés MEI termékekkel</h3>
+                <p>100% természetes, tudatos bőrápolás: 100%-ban organikus összetevők, kézzel szedett vadon növő gyógynövényekből készült formulák.</p>
+                <p class="draft-text">Növényi hatóanyagok és aromaterápia – a kezelés a bőrnek és a léleknek is igazi feltöltődés.</p>
+                <h4>Választható kezelések</h4>
+                <ul class="check-list">
+                  <li>MEI arckezelés</li>
+                  <li>MEI aromaterápiás luxus relaxációs kezelés</li>
+                </ul>
+                <a class="text-link" href="mei.html">A MEI termékekről</a>
+              </div>
+            </section>
           </div>
-          <div class="service-content">
-            <h2>Dermoaktív peeling kezelés</h2>
-            <div class="meta">Személyre szabott bőrmegújítás</div>
-            <p>
-              <strong
-                >Miért olyan különleges egy dermoaktív peeling kezelés?</strong
-              >
-            </p>
-            <ul>
-              <li>
-                Az alacsony pH-érték és a magas savkoncentráció miatt képes a
-                bőr mélyebb rétegeibe felszívódni, és ott beindítani a bőr
-                önregenerációját.
-              </li>
-              <li>
-                Teljesen bőrállapotra szabható: nem ugyanazt a savat használom
-                egy aknés bőrön és egy pigmentfolton.
-              </li>
-              <li>
-                A peelingek a bőrproblémának megfelelő aktív hatóanyagokat is
-                bejuttatnak a bőr mélyére.
-              </li>
-            </ul>
-            <p>
-              <strong>Ami a legfontosabb:</strong> nem okoz kellemetlen
-              tüneteket, a bőrérzet komfortos marad.
-            </p>
-          </div>
-        </article>
 
-        <article class="service-card" id="hidroabrazio">
-          <div class="service-media">
-            <img
-              src="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=1200&q=80"
-              alt="Hidroabráziós bőrkezelés eszközzel"
-              loading="lazy"
-            />
-          </div>
-          <div class="service-content">
-            <h2>Hidroabrázió</h2>
-            <div class="meta">Mélytisztítás és hatóanyagbevitel</div>
-            <p>
-              A hidroabrázió vízsugárral történő bőrcsiszolás, amely mélyen ható
-              tisztítást tesz lehetővé és elősegíti a sejtregenerációt.
-            </p>
-            <p>
-              A kezelés célja az elhalt hámsejtek eltávolítása, a bőr önmegújító
-              folyamatainak támogatása, a keringés és az oxigénellátás javítása,
-              ezt követően pedig a bőrtípusnak megfelelő hatóanyag bejuttatása a
-              bőr mélyebb rétegeibe.
-            </p>
-            <p>
-              Kérhető kezelés részeként vagy önmagában, hatóanyag-bevitellel.
-            </p>
-          </div>
-        </article>
-
-        <article
-          class="service-card"
-          id="tartos-szortelenites-gyanta-vs-borotva"
-        >
-          <div class="service-media">
-            <img
-              src="https://images.unsplash.com/photo-1559599101-f09722fb4948?auto=format&fit=crop&w=1200&q=80"
-              alt="E-light technológiás tartós szőrtelenítés"
-              loading="lazy"
-            />
-          </div>
-          <div class="service-content">
-            <h2>Tartós szőrtelenítés – gyanta vs. borotva</h2>
-            <div class="meta">
-              E-light (IPL + RF) tapasztalat alapú tájékoztató
-            </div>
-            <p>
-              <strong
-                >Gyanta vagy borotva után hatásosabb az E-light (IPL + RF)
-                tartós szőrtelenítés?</strong
-              >
-              Mindkettő egyformán hatásos.
-            </p>
-            <p>
-              Tapasztalatból: közel 20 éve dolgozom IPL technológiával, jelenleg
-              új E-light készülékkel (3. gép). Meglévő és új vendégekkel is
-              nagyon jó eredmények születtek gyantázás és/vagy borotva utáni
-              villantásnál is. Az új gép bevezetését 1 napos elméleti és
-              gyakorlati oktatás előzte meg.
-            </p>
-            <p>
-              Ha eddig gyantáztattál, <strong>nem kell leborotválnod</strong> a
-              kezelendő felületet.
-            </p>
-            <p>
-              Az IPL + RF a szelektív fototermolízis elvén működik: a leadott
-              villanás során a fényenergia a szőrszál melaninjában nyelődik el,
-              majd a szőr mint vezető továbbítja azt a szőrtüsző gyökeréhez. Itt
-              a mátrixsejteket (az új szőrszálak képzéséért felelős osztódó
-              sejteket) károsítja, a fehérje kicsapódik kb. 60–70 °C-on, így a
-              tüsző nem tud életképes, vastag és sötét új szőrszálat létrehozni.
-            </p>
-            <p>
-              <strong>E-light technológia:</strong> az IPL és az RF kombinációja
-              alacsonyabb energiaszint mellett is hatékonyabb eredményt ad. Az
-              optikai és elektromos pulzus együtt nagyobb, fókuszáltabb
-              termo-hatást biztosít a célterületen, miközben csökken az égés és
-              a káros mellékhatások kockázata.
-            </p>
-            <p>
-              Az RF energia melanin hiányában is képes felmelegíteni a
-              szőrtüszőt és a gyökeret, ezért kevésbé bőrtípus-függő, és főleg
-              barnult bőrnél is kisebb sérülési kockázatot jelenthet. Emellett
-              kedvező hatású lehet ránccsökkentés, bőrfeszesítés és
-              bőrfiatalítás terén is.
-            </p>
-            <p>
-              Összességében ez jobb eredményeket, nagyobb vendégkomfortot és
-              magasabb biztonságot jelenthet, miközben a kezelési eredmények is
-              jobban tervezhetők.
-            </p>
-          </div>
-        </article>
-      </section>
-
-      <section class="cta-wrap" aria-label="Időpontfoglalás">
-        <div class="cta">
-          <p>
-            Kérjen személyre szabott javaslatot és foglaljon időpontot a kívánt
-            kezelésre.
-          </p>
-          <div class="cta-actions">
-            <a class="btn" href="arlista.html">Árlista megtekintése</a>
-            <a class="btn" href="tel:+36702359765">Időpontfoglalás telefonon</a>
+          <div class="service__actions">
+            <a class="btn btn--brand" href="arlista.html#arckezelesek">Árak megtekintése</a>
+            <a class="btn btn--outline" href="tel:+36702359765">Időpontfoglalás</a>
           </div>
         </div>
-      </section>
-    </main>
+      </article>
+
+      <!-- 03 GYÜMÖLCSSAVAS ARCKEZELÉS -->
+      <article class="service" id="gyumolcssavas-arckezeles" aria-labelledby="t-gyumolcssavas">
+        <div class="service__media">
+          <img src="foto/web/gms-peelpro-gyumolcssavas-peeling-800.jpg" srcset="foto/web/gms-peelpro-gyumolcssavas-peeling-800.jpg 800w, foto/web/gms-peelpro-gyumolcssavas-peeling.jpg 1600w" sizes="(min-width: 960px) 440px, 100vw" width="800" height="600" alt="GMS PeelPRO LGMP gyümölcssavas peeling üvegek" class="service__img" loading="lazy">
+        </div>
+        <div class="service__body">
+          <p class="service__eyebrow"><span>03</span> LGMP dermoaktív peeling · pH 1</p>
+          <h2 id="t-gyumolcssavas">Gyümölcssavas arckezelés</h2>
+          <p class="service__lead">Nem minden peeling egyforma. Az LGMP dermoaktív peeling nem egy „szimpla sav”.</p>
+          <p><strong>Különlegessége:</strong> négy különböző sav összehangolt kombinációjára épül.</p>
+          <ul class="acid-list" aria-label="Az LGMP peeling savai">
+            <li><span class="acid-list__pct">20%</span> Tejsav</li>
+            <li><span class="acid-list__pct">15%</span> Mandulasav</li>
+            <li><span class="acid-list__pct">15%</span> Glikolsav</li>
+            <li><span class="acid-list__pct">10%</span> Piruvinsav</li>
+          </ul>
+          <p>Valódi bőrmegújítást indít el, még olyan nehezen kezelhető problémák esetén is, mint:</p>
+          <ul class="tag-list">
+            <li>fénykárosodott bőr</li>
+            <li>mély ráncok</li>
+            <li>pigmentfoltok</li>
+            <li>hegek</li>
+          </ul>
+          <div class="note">
+            <h3 class="draft-text">Kinek ajánlom?</h3>
+            <p>Ez a kezelés azoknak a vendégeknek szól, akik látványos eredményt szeretnének, de nem szeretnének tűs vagy invazív eljárást.</p>
+          </div>
+          <div class="service__actions">
+            <a class="btn btn--brand" href="arlista.html#arckezelesek">Árak megtekintése</a>
+            <a class="btn btn--outline" href="tel:+36702359765">Időpontfoglalás</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 SZEM- ÉS SZEMPILLAFESTÉS -->
+      <article class="service" id="szem-es-szempillafestes" aria-labelledby="t-festes">
+        <div class="service__media">
+          <div class="media-placeholder service__img" role="img" aria-label="Szemöldök- és szempillafestés – fotó hamarosan"><svg viewBox="0 0 48 48"><path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="6"/><path d="M14 13l-2-4M24 11V7M34 13l2-4"/></svg><span>Fotó hamarosan</span></div>
+        </div>
+        <div class="service__body">
+          <p class="service__eyebrow"><span>04</span> Ápolt, kifejező tekintet</p>
+          <h2 id="t-festes">Szem- és szempillafestés</h2>
+          <p class="service__lead draft-text">A szemöldök- és szempillafestés gyors, kíméletes kezelés, amellyel a tekintet kifejezőbbé és ápoltabbá válik – reggelente akár smink nélkül is.</p>
+          <p class="draft-text">A festék árnyalatát mindig a haj színéhez és a bőr tónusához igazítom, hogy az eredmény természetes hatású legyen. A szemöldök formáját igény szerint gyantával is igazítom.</p>
+          <h3 class="block-title">Választható kezelések</h3>
+          <ul class="check-list">
+            <li>Szemöldökfestés</li>
+            <li>Szempillafestés</li>
+          </ul>
+          <div class="note draft-text">
+            <h3>Jó tudni</h3>
+            <p>A festés előtt érdemes jelezni, ha a szem környéke érzékeny, vagy korábban allergiás reakciót tapasztalt.</p>
+          </div>
+          <div class="service__actions">
+            <a class="btn btn--brand" href="arlista.html#festes">Árak megtekintése</a>
+            <a class="btn btn--outline" href="tel:+36702359765">Időpontfoglalás</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 DERMOAKTÍV PEELING -->
+      <article class="service" id="dermoaktiv-peeling" aria-labelledby="t-dermoaktiv">
+        <div class="service__media">
+          <img src="foto/web/kozmetikai-szalon-szolnok-termekpolc.jpg" width="640" height="480" alt="GMS dermoaktív peelingek és hatóanyagok a szalon polcán" class="service__img" loading="lazy">
+        </div>
+        <div class="service__body">
+          <p class="service__eyebrow"><span>05</span> Személyre szabott bőrmegújítás</p>
+          <h2 id="t-dermoaktiv">Dermoaktív peeling kezelés</h2>
+          <p class="service__lead"><strong>Miért olyan különleges egy dermoaktív peeling kezelés?</strong></p>
+          <ul class="feature-grid">
+            <li class="feature">
+              <strong class="draft-text">Mélyebb hatás</strong>
+              <p>Az alacsony pH-érték és a magas savkoncentráció miatt képes a bőr mélyebb rétegeibe felszívódni, és ott beindítani a bőr önregenerációját.</p>
+            </li>
+            <li class="feature">
+              <strong class="draft-text">Bőrállapotra szabva</strong>
+              <p>Teljesen bőrállapotra szabható: nem ugyanazt a savat használom egy aknés bőrön és egy pigmentfolton.</p>
+            </li>
+            <li class="feature">
+              <strong class="draft-text">Aktív hatóanyagok</strong>
+              <p>A peelingek a bőrproblémának megfelelő aktív hatóanyagokat is bejuttatnak a bőr mélyére.</p>
+            </li>
+          </ul>
+          <div class="note">
+            <h3>Ami a legfontosabb</h3>
+            <p>Nem okoz kellemetlen tüneteket, a bőrérzet komfortos marad.</p>
+          </div>
+          <div class="service__actions">
+            <a class="btn btn--brand" href="arlista.html#arckezelesek">Árak megtekintése</a>
+            <a class="btn btn--outline" href="tel:+36702359765">Időpontfoglalás</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 HIDROABRÁZIÓ -->
+      <article class="service" id="hidroabrazio" aria-labelledby="t-hidroabrazio">
+        <div class="service__media">
+          <div class="media-placeholder service__img" role="img" aria-label="Hidroabrázió – fotó hamarosan"><svg viewBox="0 0 48 48"><path d="M24 6c8 9 12 14 12 21a12 12 0 0 1-24 0c0-7 4-12 12-21z"/><path d="M18 28a6 6 0 0 0 6 6"/></svg><span>Fotó hamarosan</span></div>
+        </div>
+        <div class="service__body">
+          <p class="service__eyebrow"><span>06</span> Mélytisztítás és hatóanyagbevitel</p>
+          <h2 id="t-hidroabrazio">Hidroabrázió</h2>
+          <p class="service__lead">A hidroabrázió vízsugárral történő bőrcsiszolás, amely mélyen ható tisztítást tesz lehetővé és elősegíti a sejtregenerációt.</p>
+          <h3 class="block-title">A kezelés célja</h3>
+          <ul class="check-list">
+            <li>az elhalt hámsejtek eltávolítása,</li>
+            <li>a bőr önmegújító folyamatainak támogatása,</li>
+            <li>a keringés és az oxigénellátás javítása,</li>
+            <li>ezt követően pedig a bőrtípusnak megfelelő hatóanyag bejuttatása a bőr mélyebb rétegeibe.</li>
+          </ul>
+          <p class="tip">Kérhető kezelés részeként vagy önmagában, hatóanyag-bevitellel.</p>
+          <div class="service__actions">
+            <a class="btn btn--brand" href="arlista.html">Árlista</a>
+            <a class="btn btn--outline" href="tel:+36702359765">Időpontfoglalás</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="cta-wrap" aria-label="Időpontfoglalás">
+      <div class="cta">
+        <p>Kérjen személyre szabott javaslatot és foglaljon időpontot a kívánt kezelésre.</p>
+        <div class="cta-actions">
+          <a class="btn" href="arlista.html">Árlista megtekintése</a>
+          <a class="btn" href="tel:+36702359765">Időpontfoglalás telefonon</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer class="mini-footer">
     <div class="mini-footer__inner">
-      <a href="index.html#hero" class="mini-footer__logo" aria-label="GMS Kozmetika – főoldal">GMS<span>.</span> Kozmetika</a>
+      <a href="index.html" class="mini-footer__logo" aria-label="Erős Krisztina Kozmetika – főoldal">Erős Krisztina<span>Kozmetika</span></a>
       <address>
         <span>5000 Szolnok, Mária utca 8.</span>
         <a href="tel:+36702359765">+36 70 235 9765</a>
+        <a href="mailto:krisztinaeros80@gmail.com">krisztinaeros80@gmail.com</a>
       </address>
       <ul class="mini-footer__links">
+        <li><a href="https://www.facebook.com/vagheggiszolnok?locale=hu_HU" target="_blank" rel="noopener noreferrer">Facebook</a></li>
         <li><a href="impresszum.html">Impresszum</a></li>
         <li><a href="adatkezelesi-tajekoztato.html">Adatkezelési tájékoztató</a></li>
         <li><a href="#" data-cookie-settings>Süti beállítások</a></li>
       </ul>
-      <p class="mini-footer__copy">&copy; 2026 GMS Kozmetika – Erős Krisztina e.v. Minden jog fenntartva.</p>
+      <p class="mini-footer__copy">&copy; 2026 Erős Krisztina Kozmetika. Minden jog fenntartva.</p>
     </div>
   </footer>
 
-    <script>
-      (function () {
-        var header = document.getElementById("header");
-        var toggle = document.querySelector(".nav-toggle");
-        var nav = document.getElementById("site-nav");
-
-        function onScroll() {
-          header.classList.toggle("is-scrolled", window.scrollY > 50);
-        }
-        window.addEventListener("scroll", onScroll, { passive: true });
-        onScroll();
-
-        function setMenu(open) {
-          toggle.setAttribute("aria-expanded", String(open));
-          toggle.setAttribute(
-            "aria-label",
-            open ? "Menü bezárása" : "Menü megnyitása",
-          );
-          nav.classList.toggle("is-open", open);
-          document.body.style.overflow = open ? "hidden" : "";
-        }
-
-        toggle.addEventListener("click", function () {
-          setMenu(toggle.getAttribute("aria-expanded") !== "true");
-        });
-
-        nav.addEventListener("click", function (e) {
-          if (e.target.closest("a")) setMenu(false);
-        });
-
-        document.addEventListener("keydown", function (e) {
-          if (
-            e.key === "Escape" &&
-            toggle.getAttribute("aria-expanded") === "true"
-          ) {
-            setMenu(false);
-            toggle.focus();
-          }
-        });
-
-        window
-          .matchMedia("(min-width:769px)")
-          .addEventListener("change", function () {
-            setMenu(false);
-          });
-      })();
-    </script>
-    <script src="js/nav-dropdown.js?v=2" defer></script>
-    <script src="js/cookie-consent.js?v=2" defer></script>
-  </body>
+  <script src="js/header.js?v=1" defer></script>
+  <script src="js/nav-dropdown.js?v=2" defer></script>
+  <script src="js/cookie-consent.js?v=2" defer></script>
+</body>
 </html>

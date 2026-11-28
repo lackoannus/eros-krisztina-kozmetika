@@ -1,0 +1,404 @@
+/* ==========================================================================
+   Közös aloldal-elrendezés: fejléc, menü, bevezető (hero), gombok, záró sáv
+   Használja: szolgaltatasok, mei, gms, rolam, galeria
+   Mobile-first: alapból a mobil nézet, min-width media query-kkel bővítve.
+   ========================================================================== */
+
+:root {
+  --brand: var(--color-primary);
+  --brand-dark: var(--color-primary-dark);
+  --brand-soft: var(--color-brand-soft);
+  --ink: #fff;
+  --text: var(--color-ink);
+  --muted: var(--color-ink-muted);
+  --card: var(--color-surface);
+  --line: var(--color-line);
+  --dark: var(--color-dark);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --page-max: 1180px;
+  --card-shadow: 0 12px 36px rgba(70, 45, 51, 0.08);
+  --card-shadow-hover: 0 20px 48px rgba(183, 110, 121, 0.18);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: linear-gradient(180deg, #fefcfb 0%, #f8f2f1 100%);
+}
+
+/* ---------- Fejléc ---------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(30, 20, 22, 0);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.site-header.is-scrolled::before,
+.site-header--solid::before {
+  background: rgba(30, 20, 22, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter);
+  transition: padding 0.4s ease;
+}
+
+.site-header.is-scrolled .header-inner {
+  padding-block: 0.8rem;
+}
+
+.logo {
+  position: relative;
+  z-index: 1002;
+  font-family: var(--font-heading);
+  color: var(--ink);
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.4rem 0;
+  background: linear-gradient(var(--brand), var(--brand)) left bottom / 0 1px no-repeat;
+  transition: background-size 0.3s ease-in-out;
+}
+
+.nav-list a:hover,
+.nav-list a:focus-visible,
+.nav-list a[aria-current="page"] {
+  background-size: 100% 1px;
+}
+
+/* Hamburger gomb (mobil) */
+.nav-toggle {
+  display: block;
+  position: relative;
+  z-index: 1002;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  position: absolute;
+  left: 10px;
+  width: 24px;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform 0.4s ease, opacity 0.3s ease, top 0.4s ease;
+}
+
+.nav-toggle span:nth-child(1) { top: 15px; }
+.nav-toggle span:nth-child(2) { top: 21px; }
+.nav-toggle span:nth-child(3) { top: 27px; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+
+/* Mobil menüpanel */
+.site-nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1001;
+  height: 100vh;
+  height: 100dvh;
+  width: min(80vw, 360px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(30, 20, 22, 0.96);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.5s cubic-bezier(0.77, 0, 0.18, 1), visibility 0s 0.5s;
+}
+
+.site-nav.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.5s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+@media (min-width: 769px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    position: static;
+    height: auto;
+    width: auto;
+    display: block;
+    background: none;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    gap: clamp(1.1rem, 2.4vw, 2.4rem);
+  }
+
+  .nav-list a {
+    font-size: 0.75rem;
+  }
+}
+
+/* ---------- Bevezető (hero) ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 52vh;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+  padding: 7.5rem var(--gutter) 4rem;
+  background-color: #3b2d31;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(24, 14, 16, 0.5) 0%, rgba(24, 14, 16, 0.82) 100%);
+}
+
+.hero-inner {
+  max-width: var(--page-max);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  margin: 0 0 0.9rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+
+.hero h1 {
+  margin: 0 0 1rem;
+  color: #fff;
+  font-weight: 500;
+  font-size: clamp(2.3rem, 6vw, 4.6rem);
+  line-height: 1.05;
+}
+
+.hero p {
+  max-width: 760px;
+  margin: 0;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Gyorsugró címkék a hero alján */
+.quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.8rem;
+}
+
+.quick-nav a {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: var(--radius-pill);
+  padding: 0.6rem 1rem;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.quick-nav a:hover,
+.quick-nav a:focus-visible {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+/* Világos oldalfej (nagy háttérkép nélküli oldalaknál) */
+.page-top {
+  padding-top: 6.5rem;
+}
+
+/* ---------- Szakaszok és címek ---------- */
+.page-section {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
+}
+
+.section-head {
+  max-width: 680px;
+  margin: 0 0 2.25rem;
+}
+
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.8rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.section-kicker::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.section-head h2 {
+  margin: 0 0 0.9rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--text);
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ---------- Gombok ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.4rem;
+  border: 1px solid #fff;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.btn--brand {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.btn--brand:hover,
+.btn--brand:focus-visible {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+}
+
+.btn--outline {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.text-link::after {
+  content: "→";
+  transition: transform 0.3s ease;
+}
+
+.text-link:hover::after,
+.text-link:focus-visible::after {
+  transform: translateX(4px);
+}
+
+/* ---------- Záró sáv (CTA) ---------- */
+.cta-wrap {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 4.5rem;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(1.6rem, 4vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  background: var(--dark);
+  color: #fff;
+}
+
+.cta p {
+  margin: 0;
+  max-width: 560px;
+  line-height: 1.7;
+  color: #f0e9eb;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}

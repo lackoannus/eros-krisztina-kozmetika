@@ -1,0 +1,322 @@
+/* ==========================================================================
+   Termékoldalak (MEI, GMS) – közös elrendezés, márkánkénti színvilággal
+   ========================================================================== */
+
+.brand-page--mei {
+  --brand-tint: #f6efe9;
+  --brand-tint-line: rgba(150, 110, 80, 0.2);
+  --brand-deep: #5a4636;
+}
+
+.brand-page--gms {
+  --brand-tint: #eef2ef;
+  --brand-tint-line: rgba(113, 155, 125, 0.25);
+  --brand-deep: #35473c;
+}
+
+/* Hero hátterek: saját fotók */
+.hero--mei {
+  background-image: url("../foto/web/mei-superfood-arckezeles-termekek-800.jpg");
+}
+
+.hero--gms {
+  background-image: url("../foto/web/gms-peelpro-gyumolcssavas-peeling-800.jpg");
+}
+
+@media (min-width: 800px) {
+  .hero--mei {
+    background-image: url("../foto/web/mei-superfood-arckezeles-termekek.jpg");
+  }
+
+  .hero--gms {
+    background-image: url("../foto/web/gms-peelpro-gyumolcssavas-peeling.jpg");
+  }
+}
+
+.hero {
+  min-height: 58vh;
+}
+
+/* MEI / GMS váltó */
+.tabs {
+  position: relative;
+  z-index: 2;
+  max-width: var(--page-max);
+  margin: -1.75rem auto 0;
+  padding: 0 var(--gutter);
+}
+
+.tabs-inner {
+  display: inline-flex;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  box-shadow: 0 14px 38px rgba(73, 49, 55, 0.12);
+}
+
+.pill {
+  min-width: 88px;
+  padding: 0.7rem 1.3rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.pill:hover,
+.pill:focus-visible {
+  background: var(--brand-soft);
+}
+
+.pill.is-active {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* Bevezető kártya + kép */
+.intro {
+  padding-bottom: 0;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.4rem;
+}
+
+.intro-card {
+  padding: clamp(1.5rem, 4vw, 2.6rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+
+.intro-card h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.intro-card p:not(.section-kicker) {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.intro-media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--brand-tint);
+  box-shadow: var(--card-shadow);
+}
+
+.intro-media img {
+  width: 100%;
+  height: 100%;
+  max-height: 560px;
+  object-fit: cover;
+}
+
+/* Alapelvek */
+.principle-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.principle {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--brand-tint-line);
+  border-radius: var(--radius-md);
+  background: var(--brand-tint);
+  color: var(--brand-deep);
+  line-height: 1.6;
+}
+
+.principle__num {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: #fff;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--brand-deep);
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.value-card {
+  padding: 1.5rem 1.4rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+
+.value-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.value-card p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+/* Fotók a szalonból */
+.in-salon {
+  padding-top: 0;
+}
+
+.photo-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.photo-row figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--brand-tint);
+}
+
+.photo-row img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.photo-row figure:hover img {
+  transform: scale(1.04);
+}
+
+.photo-row figcaption {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(30, 20, 22, 0.72);
+  color: #fff;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+/* Kezelések kártya */
+.treatments {
+  padding-top: 0;
+}
+
+.treatment-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 2.4rem);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #fff 0%, var(--brand-tint) 100%);
+  border: 1px solid var(--brand-tint-line);
+}
+
+.treatment-card h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.treatment-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.treatment-list li {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  border: 1px solid var(--brand-tint-line);
+  font-size: 0.88rem;
+  color: var(--brand-deep);
+}
+
+.treatment-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---------- Tablet / asztali ---------- */
+@media (min-width: 640px) {
+  .principle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .value-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 860px) {
+  .intro-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: stretch;
+  }
+
+  .principle-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .principle {
+    flex-direction: column;
+  }
+
+  .photo-row {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .photo-row img {
+    aspect-ratio: auto;
+    height: 380px;
+  }
+
+  .treatment-card {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .treatment-card__actions {
+    flex-shrink: 0;
+  }
+}

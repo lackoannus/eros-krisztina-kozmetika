@@ -10,7 +10,7 @@
   var CONFIG = {
     // Cseréld a saját GA4 mérési azonosítóra (pl. G-AB12CD34EF). A helyőrző értéknél a GA nem töltődik be.
     gaId: 'G-XXXXXXXXXX',
-    storageKey: 'gms_cookie_consent',
+    storageKey: 'ek_cookie_consent',
     version: 1,
     maxAgeDays: 365,
     privacyUrl: 'adatkezelesi-tajekoztato.html'

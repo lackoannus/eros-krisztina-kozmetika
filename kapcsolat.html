@@ -3,12 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kapcsolat és időpontfoglalás – Szolnok, Mária utca 8. | GMS Kozmetika</title>
-  <meta name="description" content="GMS Kozmetika kapcsolat: 5000 Szolnok, Mária utca 8. Erős Krisztina kozmetikus. Telefon: +36 70 235 9765. Nyitvatartás, térkép és útvonaltervezés.">
+  <title>Kapcsolat és időpontfoglalás – Szolnok, Mária utca 8. | Erős Krisztina Kozmetika</title>
+  <meta name="description" content="Erős Krisztina Kozmetika kapcsolat: 5000 Szolnok, Mária utca 8. Erős Krisztina kozmetikus. Telefon: +36 70 235 9765. Nyitvatartás, térkép és útvonaltervezés.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#B76E79">
+  <link rel="canonical" href="https://www.example.hu/kapcsolat.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:site_name" content="Erős Krisztina Kozmetika">
+  <meta property="og:title" content="Kapcsolat | Erős Krisztina Kozmetika, Szolnok">
+  <meta property="og:description" content="5000 Szolnok, Mária utca 8. Telefon: +36 70 235 9765. Nyitvatartás, térkép és útvonaltervezés.">
+  <meta property="og:url" content="https://www.example.hu/kapcsolat.html">
+  <meta property="og:image" content="https://www.example.hu/foto/web/og-eros-krisztina-kozmetika.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
   <style>
     :root{--brand:#B76E79;--ink:#fff;--text:#2b2224;--muted:#67575a;--card:#fff;--line:rgba(183,110,121,.18)}
     *{box-sizing:border-box}
@@ -40,7 +52,8 @@
     }
 
     main{padding-top:0}
-    .hero{position:relative;min-height:46vh;display:flex;align-items:flex-end;color:#fff;padding:7rem clamp(1.25rem,4vw,3rem) 4rem;background:#3b2d31 url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat}
+    .hero{position:relative;min-height:46vh;display:flex;align-items:flex-end;color:#fff;padding:7rem clamp(1.25rem,4vw,3rem) 4rem;background:#3b2d31 url('foto/web/kozmetikai-szalon-szolnok-bejarat-fele-800.jpg') center/cover no-repeat}
+    @media(min-width:800px){.hero{background-image:url('foto/web/kozmetikai-szalon-szolnok-bejarat-fele.jpg')}}
     .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,14,16,.58) 0%,rgba(24,14,16,.8) 100%)}
     .hero-inner{position:relative;max-width:1180px;width:100%;margin:0 auto}
     .eyebrow{margin:0 0 .9rem;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;opacity:.9}
@@ -88,10 +101,15 @@
   {
     "@context": "https://schema.org",
     "@type": "BeautySalon",
-    "name": "GMS Kozmetika",
+    "@id": "https://www.example.hu/#szalon",
+    "name": "Erős Krisztina Kozmetika",
+    "url": "https://www.example.hu/",
+    "image": "https://www.example.hu/foto/web/kozmetikai-szalon-szolnok-elolrol.jpg",
     "founder": { "@type": "Person", "name": "Erős Krisztina" },
     "employee": { "@type": "Person", "name": "Erős Krisztina", "jobTitle": "Kozmetikus" },
     "telephone": "+36702359765",
+    "email": "krisztinaeros80@gmail.com",
+    "sameAs": ["https://www.facebook.com/vagheggiszolnok"],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Mária utca 8.",
@@ -109,7 +127,7 @@
 <body>
   <header class="site-header" id="header">
     <div class="header-inner">
-      <a href="index.html#hero" class="logo" aria-label="GMS Kozmetika – főoldal">GMS<span>.</span> Kozmetika</a>
+      <a href="index.html" class="logo" aria-label="Erős Krisztina Kozmetika – főoldal">Erős Krisztina<span>Kozmetika</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü megnyitása">
         <span></span><span></span><span></span>
       </button>
@@ -117,7 +135,7 @@
         <ul class="nav-list">
           <li><a href="szolgaltatasok.html">Szolgáltatások</a></li>
           <li><a href="arlista.html">Árlista</a></li>
-          <li><a href="index.html#rolunk">Rólam</a></li>
+          <li><a href="rolam.html">Rólam</a></li>
           <li class="has-dropdown">
             <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="products-menu">Termékek</button>
             <ul class="dropdown" id="products-menu">
@@ -125,7 +143,7 @@
               <li><a href="gms.html">GMS</a></li>
             </ul>
           </li>
-          <li><a href="index.html#galeria">Galéria</a></li>
+          <li><a href="galeria.html">Galéria</a></li>
           <li><a href="kapcsolat.html" aria-current="page">Kapcsolat</a></li>
         </ul>
       </nav>
@@ -135,7 +153,7 @@
   <main>
     <section class="hero" aria-label="Kapcsolat bevezető">
       <div class="hero-inner">
-        <p class="eyebrow">GMS Kozmetika</p>
+        <p class="eyebrow">Erős Krisztina Kozmetika</p>
         <h1>Kapcsolat</h1>
         <p>Időpontot telefonon kérhet, a szalon Szolnok belvárosában, a Mária utca 8. szám alatt található.</p>
       </div>
@@ -150,7 +168,7 @@
           <div class="info-body">
             <h2 id="owner-title">Tulajdonos és kozmetikus</h2>
             <p class="strong-line">Erős Krisztina</p>
-            <p>A GMS Kozmetika tulajdonosa és kozmetikusa.</p>
+            <p>Az Erős Krisztina Kozmetika tulajdonosa és kozmetikusa.</p>
           </div>
         </section>
 
@@ -172,6 +190,26 @@
             <h2 id="phone-title">Telefon</h2>
             <p><a class="phone-link" href="tel:+36702359765">+36 70 235 9765</a></p>
             <p>Időpontfoglalás és kérdések telefonon.</p>
+          </div>
+        </section>
+
+        <section class="info-card" aria-labelledby="email-title">
+          <div class="info-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </div>
+          <div class="info-body">
+            <h2 id="email-title">E-mail</h2>
+            <p><a class="link" href="mailto:krisztinaeros80@gmail.com">krisztinaeros80@gmail.com</a></p>
+          </div>
+        </section>
+
+        <section class="info-card" aria-labelledby="social-title">
+          <div class="info-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>
+          </div>
+          <div class="info-body">
+            <h2 id="social-title">Facebook</h2>
+            <p><a class="link" href="https://www.facebook.com/vagheggiszolnok?locale=hu_HU" target="_blank" rel="noopener noreferrer">Kövessen a Facebookon</a></p>
           </div>
         </section>
 
@@ -200,7 +238,7 @@
             <a class="consent-alt" href="https://www.google.com/maps/search/?api=1&amp;query=5000+Szolnok,+M%C3%A1ria+utca+8." target="_blank" rel="noopener noreferrer">Megnyitás a Google Térképen</a>
           </div>
           <iframe
-            title="GMS Kozmetika helye a térképen – 5000 Szolnok, Mária utca 8."
+            title="Erős Krisztina Kozmetika helye a térképen – 5000 Szolnok, Mária utca 8."
             data-src="https://www.google.com/maps?q=5000+Szolnok,+M%C3%A1ria+utca+8.&amp;hl=hu&amp;z=17&amp;output=embed"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
@@ -226,17 +264,19 @@
   </main>
   <footer class="mini-footer">
     <div class="mini-footer__inner">
-      <a href="index.html#hero" class="mini-footer__logo" aria-label="GMS Kozmetika – főoldal">GMS<span>.</span> Kozmetika</a>
+      <a href="index.html" class="mini-footer__logo" aria-label="Erős Krisztina Kozmetika – főoldal">Erős Krisztina<span>Kozmetika</span></a>
       <address>
         <span>5000 Szolnok, Mária utca 8.</span>
         <a href="tel:+36702359765">+36 70 235 9765</a>
+        <a href="mailto:krisztinaeros80@gmail.com">krisztinaeros80@gmail.com</a>
       </address>
       <ul class="mini-footer__links">
+        <li><a href="https://www.facebook.com/vagheggiszolnok?locale=hu_HU" target="_blank" rel="noopener noreferrer">Facebook</a></li>
         <li><a href="impresszum.html">Impresszum</a></li>
         <li><a href="adatkezelesi-tajekoztato.html">Adatkezelési tájékoztató</a></li>
         <li><a href="#" data-cookie-settings>Süti beállítások</a></li>
       </ul>
-      <p class="mini-footer__copy">&copy; 2026 GMS Kozmetika – Erős Krisztina e.v. Minden jog fenntartva.</p>
+      <p class="mini-footer__copy">&copy; 2026 Erős Krisztina Kozmetika. Minden jog fenntartva.</p>
     </div>
   </footer>
 
