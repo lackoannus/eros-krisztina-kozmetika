@@ -1,0 +1,612 @@
+/* ==========================================================================
+   Szolgáltatások oldal
+   ========================================================================== */
+
+/* Hero háttér – ideiglenes (szalonfotó), ide később egy kezelés közben készült fotó kerül */
+.hero--szolgaltatasok {
+  background-image: url("../foto/web/kozmetikai-szalon-szolnok-kezeloagy-800.jpg");
+}
+
+@media (min-width: 800px) {
+  .hero--szolgaltatasok {
+    background-image: url("../foto/web/kozmetikai-szalon-szolnok-kezeloagy.jpg");
+  }
+}
+
+/* ---------- Áttekintő kártyák ---------- */
+.overview {
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.overview-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.overview-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.overview-card__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.overview-card__img--right {
+  object-position: 85% center;
+}
+
+.overview-card__body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 1.4rem 1.4rem 1.2rem;
+}
+
+.overview-card__num {
+  position: absolute;
+  top: -1.4rem;
+  right: 1.2rem;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  box-shadow: 0 6px 16px rgba(183, 110, 121, 0.35);
+}
+
+.overview-card h3 {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.overview-card p {
+  flex: 1;
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .overview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Részletes szolgáltatás kártyák ---------- */
+.services {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.service {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  scroll-margin-top: 90px;
+}
+
+.service__media {
+  background: var(--brand-soft);
+}
+
+.service__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.service__img--right {
+  object-position: 85% center;
+}
+
+.service__body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.6rem 1.25rem 1.8rem;
+}
+
+.service__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.service__eyebrow span {
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--brand-soft);
+  font-weight: 600;
+}
+
+.service h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.service p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.service strong {
+  color: #4b383d;
+  font-weight: 600;
+}
+
+.service__lead {
+  font-size: 1.02rem;
+}
+
+.block-title {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.service__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Jellemző csempék */
+.feature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature {
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #fdf9f8;
+}
+
+.feature strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.feature__sub {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.feature p {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* Kiemelő doboz */
+.note {
+  padding: 1.2rem 1.25rem;
+  border-left: 3px solid var(--brand);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--brand-soft);
+}
+
+.note--plain {
+  border-left-color: var(--color-secondary);
+  background: #f6f1f3;
+}
+
+.note h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Pipás lista */
+.check-list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 1.9rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.check-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: var(--brand-soft);
+}
+
+.check-list li::after {
+  content: "";
+  position: absolute;
+  left: 0.4rem;
+  top: 0.52rem;
+  width: 0.32rem;
+  height: 0.58rem;
+  border-right: 2px solid var(--brand);
+  border-bottom: 2px solid var(--brand);
+  transform: rotate(45deg);
+}
+
+/* Savösszetétel */
+.acid-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.acid-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #fdf9f8;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.acid-list__pct {
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--brand);
+}
+
+/* Címke lista */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list li {
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--brand-soft);
+  font-size: 0.85rem;
+  color: #4b383d;
+}
+
+/* Tipp sor */
+.tip {
+  position: relative;
+  padding: 0.9rem 1rem 0.9rem 3rem;
+  border: 1px dashed rgba(183, 110, 121, 0.45);
+  border-radius: var(--radius-md);
+}
+
+.tip::before {
+  content: "i";
+  position: absolute;
+  left: 1rem;
+  top: 1.05rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* Kiegészítő blokk (gyanta vs. borotva) */
+.addon {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 0.8rem;
+  padding: 1.4rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #fff 0%, var(--brand-soft) 100%);
+  border: 1px solid var(--line);
+  scroll-margin-top: 90px;
+}
+
+.addon__label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.service .addon__label {
+  color: var(--brand);
+}
+
+.addon h3 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.service .addon__question {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.service .addon__answer {
+  align-self: flex-start;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  color: #fff;
+  font-weight: 500;
+}
+
+.more {
+  border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
+}
+
+.more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand);
+  list-style: none;
+}
+
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+.more summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  font-weight: 400;
+  transition: transform 0.3s ease;
+}
+
+.more[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.more p + p {
+  margin-top: 0.8rem;
+}
+
+/* Két márkás blokk (hagyományos arckezelés) */
+.brand-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+}
+
+.brand-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(113, 155, 125, 0.25);
+  border-radius: var(--radius-md);
+  background: #f3f6f3;
+}
+
+.brand-panel--mei {
+  border-color: rgba(150, 110, 80, 0.22);
+  background: #f8f2ec;
+}
+
+.brand-panel__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.brand-panel__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.3rem 1.25rem 1.4rem;
+}
+
+.brand-panel__label {
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.service .brand-panel__label {
+  color: #35473c;
+}
+
+.service .brand-panel--mei .brand-panel__label {
+  color: #5a4636;
+}
+
+.brand-panel h3 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.brand-panel h4 {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.brand-panel .text-link {
+  margin-top: auto;
+}
+
+/* ---------- Tablet / asztali ---------- */
+@media (min-width: 640px) {
+  .feature-grid {
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  }
+
+  .acid-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .service__body {
+    padding: 2rem 2rem 2.1rem;
+  }
+}
+
+@media (min-width: 960px) {
+  /* A kép fix helyen áll a kártya sarkában (páratlan: bal, páros: jobb),
+     a szöveg körbefolyja, a kép alatt pedig a teljes szélességet kitölti. */
+  .service {
+    display: block;
+    display: flow-root;
+  }
+
+  .service__media {
+    float: left;
+    width: 40%;
+    margin: 2.6rem 2.4rem 1.6rem 2.6rem;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: none;
+  }
+
+  .service:nth-child(even) .service__media {
+    float: right;
+    margin: 2.6rem 2.6rem 1.6rem 2.4rem;
+  }
+
+  .service__img {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* A szövegtörzs blokk (nem flex), hogy körbefolyhassa a képet */
+  .service__body {
+    display: block;
+    padding: 2.6rem;
+  }
+
+  .service .service__body > * + * {
+    margin-top: 1rem;
+  }
+
+  /* Háttérrel/kerettel rendelkező dobozok a kép mellett szűkülnek, nem csúsznak alá */
+  .note,
+  .tip {
+    display: flow-root;
+  }
+
+  /* A csempék a kép alatt, teljes szélességben jelennek meg */
+  .feature-grid,
+  .service__actions {
+    clear: both;
+  }
+
+  .brand-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

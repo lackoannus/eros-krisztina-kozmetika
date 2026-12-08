@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kapcsolat és időpontfoglalás – Szolnok, Mária utca 8. | Erős Krisztina Kozmetika</title>
   <meta name="description" content="Erős Krisztina Kozmetika kapcsolat: 5000 Szolnok, Mária utca 8. Erős Krisztina kozmetikus. Telefon: +36 70 235 9765. Nyitvatartás, térkép és útvonaltervezés.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#B76E79">
+  <link rel="canonical" href="https://www.example.hu/kapcsolat.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:site_name" content="Erős Krisztina Kozmetika">
+  <meta property="og:title" content="Kapcsolat | Erős Krisztina Kozmetika, Szolnok">
+  <meta property="og:description" content="5000 Szolnok, Mária utca 8. Telefon: +36 70 235 9765. Nyitvatartás, térkép és útvonaltervezés.">
+  <meta property="og:url" content="https://www.example.hu/kapcsolat.html">
+  <meta property="og:image" content="https://www.example.hu/foto/web/og-eros-krisztina-kozmetika.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -40,7 +52,8 @@
     }
 
     main{padding-top:0}
-    .hero{position:relative;min-height:46vh;display:flex;align-items:flex-end;color:#fff;padding:7rem clamp(1.25rem,4vw,3rem) 4rem;background:#3b2d31 url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat}
+    .hero{position:relative;min-height:46vh;display:flex;align-items:flex-end;color:#fff;padding:7rem clamp(1.25rem,4vw,3rem) 4rem;background:#3b2d31 url('foto/web/kozmetikai-szalon-szolnok-bejarat-fele-800.jpg') center/cover no-repeat}
+    @media(min-width:800px){.hero{background-image:url('foto/web/kozmetikai-szalon-szolnok-bejarat-fele.jpg')}}
     .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,14,16,.58) 0%,rgba(24,14,16,.8) 100%)}
     .hero-inner{position:relative;max-width:1180px;width:100%;margin:0 auto}
     .eyebrow{margin:0 0 .9rem;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;opacity:.9}
@@ -88,11 +101,15 @@
   {
     "@context": "https://schema.org",
     "@type": "BeautySalon",
+    "@id": "https://www.example.hu/#szalon",
     "name": "Erős Krisztina Kozmetika",
-    "description": "Hétfőtől péntekig előzetes bejelentkezés alapján.",
+    "url": "https://www.example.hu/",
+    "image": "https://www.example.hu/foto/web/kozmetikai-szalon-szolnok-elolrol.jpg",
     "founder": { "@type": "Person", "name": "Erős Krisztina" },
     "employee": { "@type": "Person", "name": "Erős Krisztina", "jobTitle": "Kozmetikus" },
     "telephone": "+36702359765",
+    "email": "krisztinaeros80@gmail.com",
+    "sameAs": ["https://www.facebook.com/vagheggiszolnok"],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Mária utca 8.",
@@ -101,6 +118,7 @@
       "addressCountry": "HU"
     },
     "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "18:00" }
     ]
   }
   </script>
@@ -108,7 +126,7 @@
 <body>
   <header class="site-header" id="header">
     <div class="header-inner">
-      <a href="index.html#hero" class="logo" aria-label="Erős Krisztina Kozmetika – főoldal">Erős Krisztina<span>.</span> <small class="logo-al">Kozmetika</small></a>
+      <a href="index.html" class="logo" aria-label="Erős Krisztina Kozmetika – főoldal">Erős Krisztina<span>Kozmetika</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü megnyitása">
         <span></span><span></span><span></span>
       </button>
@@ -124,7 +142,7 @@
               <li><a href="gms.html">GMS</a></li>
             </ul>
           </li>
-          <li><a href="index.html#galeria">Galéria</a></li>
+          <li><a href="galeria.html">Galéria</a></li>
           <li><a href="kapcsolat.html" aria-current="page">Kapcsolat</a></li>
         </ul>
       </nav>
@@ -176,12 +194,21 @@
 
         <section class="info-card" aria-labelledby="email-title">
           <div class="info-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
           </div>
           <div class="info-body">
             <h2 id="email-title">E-mail</h2>
-            <p><a class="phone-link" href="mailto:krisztina.eros80@gmail.com">krisztina.eros80@gmail.com</a></p>
-            <p>Írásos megkeresés és időpont-egyeztetés.</p>
+            <p><a class="link" href="mailto:krisztinaeros80@gmail.com">krisztinaeros80@gmail.com</a></p>
+          </div>
+        </section>
+
+        <section class="info-card" aria-labelledby="social-title">
+          <div class="info-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>
+          </div>
+          <div class="info-body">
+            <h2 id="social-title">Facebook</h2>
+            <p><a class="link" href="https://www.facebook.com/vagheggiszolnok?locale=hu_HU" target="_blank" rel="noopener noreferrer">Kövessen a Facebookon</a></p>
           </div>
         </section>
 
@@ -192,7 +219,7 @@
           <div class="info-body">
             <h2 id="hours-title">Nyitvatartás</h2>
             <ul class="hours">
-              <li><span>Hétfő – Péntek</span><span>Bejelentkezés alapján</span></li>
+              <li><span>Hétfő – Péntek</span><span>9:00 – 18:00</span></li>
               <li><span>Szombat</span><span>Zárva</span></li>
               <li><span>Vasárnap</span><span>Zárva</span></li>
             </ul>
@@ -236,18 +263,19 @@
   </main>
   <footer class="mini-footer">
     <div class="mini-footer__inner">
-      <a href="index.html#hero" class="mini-footer__logo" aria-label="Erős Krisztina Kozmetika – főoldal">Erős Krisztina<span>.</span> <small class="logo-al">Kozmetika</small></a>
+      <a href="index.html" class="mini-footer__logo" aria-label="Erős Krisztina Kozmetika – főoldal">Erős Krisztina<span>Kozmetika</span></a>
       <address>
         <span>5000 Szolnok, Mária utca 8.</span>
         <a href="tel:+36702359765">+36 70 235 9765</a>
-        <a href="mailto:krisztina.eros80@gmail.com">krisztina.eros80@gmail.com</a>
+        <a href="mailto:krisztinaeros80@gmail.com">krisztinaeros80@gmail.com</a>
       </address>
       <ul class="mini-footer__links">
+        <li><a href="https://www.facebook.com/vagheggiszolnok?locale=hu_HU" target="_blank" rel="noopener noreferrer">Facebook</a></li>
         <li><a href="impresszum.html">Impresszum</a></li>
         <li><a href="adatkezelesi-tajekoztato.html">Adatkezelési tájékoztató</a></li>
         <li><a href="#" data-cookie-settings>Süti beállítások</a></li>
       </ul>
-      <p class="mini-footer__copy">&copy; 2026 Erős Krisztina Kozmetika – Erős Krisztina e.v. Minden jog fenntartva.</p>
+      <p class="mini-footer__copy">&copy; 2026 Erős Krisztina Kozmetika. Minden jog fenntartva.</p>
     </div>
   </footer>
 

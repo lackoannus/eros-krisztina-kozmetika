@@ -3,92 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GMS Beauty Professzionális Bőrápolás | Erős Krisztina Kozmetika</title>
-  <meta name="description" content="GMS Beauty (General Medical System): több mint 50 éves orvosesztétikai tapasztalat, 99,7%-ban természetes és bio eredetű hatóanyagok, célzott megoldások a bőr védelmére, megelőzésére és kezelésére.">
+  <title>GMS Beauty professzionális bőrápolás Szolnokon | Erős Krisztina Kozmetika</title>
+  <meta name="description" content="GMS Beauty (General Medical System) az Erős Krisztina Kozmetikában, Szolnokon: több mint 50 éves orvosesztétikai tapasztalat, 99,7%-ban természetes és bio eredetű hatóanyagok. GMS arckezelések és savas peelingek.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#B76E79">
+  <link rel="canonical" href="https://www.example.hu/gms.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:site_name" content="Erős Krisztina Kozmetika">
+  <meta property="og:title" content="GMS Beauty | Erős Krisztina Kozmetika, Szolnok">
+  <meta property="og:description" content="Tudomány és természet a bőr szolgálatában – GMS arckezelések és dermoaktív peelingek Szolnok belvárosában.">
+  <meta property="og:url" content="https://www.example.hu/gms.html">
+  <meta property="og:image" content="https://www.example.hu/foto/web/gms-peelpro-gyumolcssavas-peeling.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=3">
-  <style>
-    :root{--brand:#B76E79;--ink:#fff;--text:#2b2224;--muted:#67575a;--card:#fff;--line:rgba(183,110,121,.18);--mint:#edf5ef}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:'Montserrat',sans-serif;color:var(--text);background:linear-gradient(180deg,#fefcfb 0%,#f8f2f1 100%)}
-    a{color:inherit;text-decoration:none}
-
-    .site-header{position:fixed;top:0;left:0;width:100%;z-index:1000;background:transparent}
-    .site-header::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);box-shadow:0 0 0 rgba(0,0,0,0);transition:all .4s ease;z-index:-1}
-    .site-header.is-scrolled::before{background:rgba(30,20,22,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 24px rgba(0,0,0,.12)}
-    .header-inner{display:flex;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto;padding:1.5rem clamp(1.25rem,4vw,3rem);transition:padding .4s ease}
-    .site-header.is-scrolled .header-inner{padding-block:.9rem}
-    .logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--ink);position:relative;z-index:1002}
-    .logo span{color:var(--brand)}
-    .nav-list{display:flex;gap:clamp(1.2rem,2.8vw,2.6rem);list-style:none;margin:0;padding:0}
-    .nav-list a{color:var(--ink);font-size:.78rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;padding:.4rem 0;background:linear-gradient(var(--brand),var(--brand)) left bottom/0 1px no-repeat;transition:background-size .3s ease-in-out}
-    .nav-list a:hover,.nav-list a:focus-visible,.nav-list a[aria-current="page"]{background-size:100% 1px}
-    .nav-toggle{display:none;position:relative;z-index:1002;width:44px;height:44px;background:none;border:0;cursor:pointer}
-    .nav-toggle span{position:absolute;left:10px;width:24px;height:1.5px;background:var(--ink);transition:transform .4s ease,opacity .3s ease,top .4s ease}
-    .nav-toggle span:nth-child(1){top:15px}.nav-toggle span:nth-child(2){top:21px}.nav-toggle span:nth-child(3){top:27px}
-    .nav-toggle[aria-expanded="true"] span:nth-child(1){top:21px;transform:rotate(45deg)}
-    .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
-    .nav-toggle[aria-expanded="true"] span:nth-child(3){top:21px;transform:rotate(-45deg)}
-    @media (max-width:768px){
-      .nav-toggle{display:block}
-      .site-nav{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(80vw,360px);background:rgba(30,20,22,.96);display:flex;align-items:center;justify-content:center;transform:translateX(100%);visibility:hidden;transition:transform .5s cubic-bezier(.77,0,.18,1),visibility 0s .5s;z-index:1001}
-      .site-nav.is-open{transform:translateX(0);visibility:visible;transition:transform .5s cubic-bezier(.77,0,.18,1)}
-      .nav-list{flex-direction:column;align-items:center;gap:2rem}
-      .nav-list a{font-size:.95rem}
-    }
-
-    main{padding-top:0}
-    .hero{position:relative;min-height:58vh;display:flex;align-items:flex-end;color:#fff;padding:7rem clamp(1.25rem,4vw,3rem) 4rem;background:#2f2628 url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1900&q=80') center/cover no-repeat}
-    .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,16,18,.45) 0%,rgba(24,16,18,.82) 100%)}
-    .hero-inner{position:relative;max-width:1120px;width:100%;margin:0 auto}
-    .eyebrow{margin:0 0 .9rem;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;opacity:.9}
-    .hero h1{margin:0 0 1rem;color:#fff;font-family:'Cormorant Garamond',serif;font-size:clamp(2.3rem,6vw,4.8rem);line-height:1.05;font-weight:500}
-    .hero p{max-width:760px;margin:0;color:rgba(255,255,255,.92);line-height:1.8}
-
-    .tabs{max-width:1120px;margin:-2rem auto 0;padding:0 clamp(1.25rem,4vw,3rem);position:relative;z-index:2}
-    .tabs-inner{background:#fff;border:1px solid var(--line);display:flex;gap:.8rem;flex-wrap:wrap;padding:1rem;box-shadow:0 14px 38px rgba(73,49,55,.12)}
-    .pill{padding:.65rem 1rem;border:1px solid var(--line);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
-    .pill.is-active{background:var(--brand);color:#fff;border-color:var(--brand)}
-
-    .section{max-width:1120px;margin:0 auto;padding:3.2rem clamp(1.25rem,4vw,3rem)}
-    .grid{display:grid;grid-template-columns:1fr;gap:1.4rem}
-    @media(min-width:860px){.grid{grid-template-columns:1.1fr .9fr}}
-    .card{background:var(--card);border:1px solid var(--line);box-shadow:0 10px 28px rgba(70,45,51,.08)}
-    .card-body{padding:1.35rem 1.2rem 1.5rem}
-    @media(min-width:740px){.card-body{padding:1.9rem 1.8rem 2rem}}
-    .card h2{margin:0 0 .7rem;font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:600}
-    .card p{margin:0;color:var(--muted);line-height:1.8}
-    .card p + p{margin-top:.8rem}
-
-    .media{height:100%;min-height:340px;background:#ddd;margin:0}
-    .media img{width:100%;height:100%;display:block;object-fit:cover}
-
-    .list-wrap{max-width:1120px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem) 4.5rem}
-    .list-card{background:var(--mint);border:1px solid rgba(113,155,125,.2);padding:1.3rem 1.2rem 1.4rem}
-    .list-card h3{margin:0 0 .8rem;font-family:'Cormorant Garamond',serif;font-size:clamp(1.55rem,2.5vw,2rem);font-weight:600;color:#27402e}
-    .list-card ul{margin:0;padding-left:1.1rem;display:grid;gap:.45rem}
-    .list-card li{line-height:1.7;color:#2f5340}
-
-    .dual{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1rem}
-    @media(min-width:860px){.dual{grid-template-columns:1fr 1fr}}
-    .mini{background:#fff;border:1px solid var(--line);padding:1.2rem}
-    .mini h4{margin:0 0 .5rem;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;color:#5d474d}
-    .mini p{margin:0;color:var(--muted);line-height:1.75}
-
-    .cta{max-width:1120px;margin:0 auto 4.5rem;padding:0 clamp(1.25rem,4vw,3rem)}
-    .cta-inner{background:#1f1719;color:#fff;padding:2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-    .cta-inner p{margin:0;color:#f1e6e8;line-height:1.7}
-    .cta-actions{display:flex;flex-wrap:wrap;gap:.8rem}
-    .btn{display:inline-block;border:1px solid #fff;padding:.75rem 1.25rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;transition:all .3s ease}
-    .btn:hover,.btn:focus-visible{background:var(--brand);border-color:var(--brand)}
-  </style>
+  <link rel="stylesheet" href="css/aloldal.css?v=1">
+  <link rel="stylesheet" href="css/termekek.css?v=1">
 </head>
-<body>
+<body class="brand-page brand-page--gms">
   <header class="site-header" id="header">
     <div class="header-inner">
-      <a href="index.html#hero" class="logo" aria-label="Erős Krisztina Kozmetika – főoldal">Erős Krisztina<span>.</span> <small class="logo-al">Kozmetika</small></a>
+      <a href="index.html" class="logo" aria-label="Erős Krisztina Kozmetika – főoldal">Erős Krisztina<span>Kozmetika</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü megnyitása">
         <span></span><span></span><span></span>
       </button>
@@ -104,7 +45,7 @@
               <li><a href="gms.html" aria-current="page">GMS</a></li>
             </ul>
           </li>
-          <li><a href="index.html#galeria">Galéria</a></li>
+          <li><a href="galeria.html">Galéria</a></li>
           <li><a href="kapcsolat.html">Kapcsolat</a></li>
         </ul>
       </nav>
@@ -112,64 +53,105 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero hero--gms" aria-labelledby="page-title">
       <div class="hero-inner">
         <p class="eyebrow">GMS Beauty – General Medical System</p>
-        <h1>Tudomány és természet a bőr szolgálatában</h1>
+        <h1 id="page-title">Tudomány és természet a bőr szolgálatában</h1>
         <p>A GMS Beauty Group több mint 50 éves orvosesztétikai tapasztalattal fejleszt professzionális kozmetikumokat. A márka célja, hogy a bőr védelmét, a problémák megelőzését és a már kialakult eltérések kezelését egyaránt hatékonyan támogassa.</p>
       </div>
     </section>
 
-    <section class="tabs" aria-label="Termékcsaládok navigáció">
+    <nav class="tabs" aria-label="Termékcsaládok">
       <div class="tabs-inner">
         <a class="pill" href="mei.html">MEI</a>
         <a class="pill is-active" href="gms.html" aria-current="page">GMS</a>
       </div>
-    </section>
+    </nav>
 
-    <section class="section">
-      <div class="grid">
-        <article class="card">
-          <div class="card-body">
-            <h2>Mitől különleges a GMS?</h2>
-            <p>A GMS Beauty egy római központú vállalat, amely az innovációt, a tudományos hátteret és a természet erejét ötvözi. A termékcsaládok a bőr különböző igényeire kínálnak célzott megoldásokat – legyen szó megelőzésről, védelemről vagy kezelésről.</p>
-            <p>A hatóanyagokban gazdag formulák, a kellemes illatok és az élvezetes textúrák nemcsak látható eredményt hoznak, hanem valódi szépségélménnyé teszik a bőrápolást, akár a szalonban, akár otthon.</p>
-          </div>
+    <section class="page-section intro" aria-labelledby="t-kulonleges">
+      <div class="intro-grid">
+        <article class="intro-card">
+          <p class="section-kicker">A márkáról</p>
+          <h2 id="t-kulonleges">Mitől különleges a GMS?</h2>
+          <p>A GMS Beauty egy római központú vállalat, amely az innovációt, a tudományos hátteret és a természet erejét ötvözi. A termékcsaládok a bőr különböző igényeire kínálnak célzott megoldásokat – legyen szó megelőzésről, védelemről vagy kezelésről.</p>
+          <p>A hatóanyagokban gazdag formulák, a kellemes illatok és az élvezetes textúrák nemcsak látható eredményt hoznak, hanem valódi szépségélménnyé teszik a bőrápolást, akár a szalonban, akár otthon.</p>
         </article>
-        <figure class="card media">
-          <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=1400&q=80" alt="Professzionális GMS bőrápolási termékek elegáns elrendezésben" loading="lazy">
+        <figure class="intro-media">
+          <img src="foto/web/gms-skin-unique-szerumok-800.jpg" srcset="foto/web/gms-skin-unique-szerumok-800.jpg 600w, foto/web/gms-skin-unique-szerumok.jpg 1200w" sizes="(min-width: 860px) 460px, 100vw" width="600" height="800" alt="GMS Skin Unique szérumok: Instant Lift, Bioriv-Age és Ultra-Hyal Serum" loading="lazy">
         </figure>
       </div>
     </section>
 
-    <section class="list-wrap" aria-label="GMS minőségi jellemzők">
-      <article class="list-card">
-        <h3>A GMS alapelvei</h3>
-        <ul>
-          <li>Több mint 50 éves tapasztalat az orvosesztétikai ágazatban</li>
-          <li>Funkcionális hatóanyagok 99,7%-ban természetes és bio eredetű összetevőkből</li>
-          <li>Biogazdálkodásból származó természetes hatóanyagok</li>
-          <li>Célzott megoldások a megelőzésre, a védelemre és a kezelésre</li>
-          <li>Professzionális, többfunkciós készítmények látható és mérhető eredményekkel</li>
-          <li>Szalonkezelésekhez és otthoni bőrápoláshoz egyaránt</li>
-          <li>Újrahasznosított csomagolások és környezettudatos gyártás</li>
-        </ul>
-      </article>
+    <section class="page-section principles" aria-labelledby="t-alapelvek">
+      <div class="section-head">
+        <p class="section-kicker">Minőség</p>
+        <h2 id="t-alapelvek">A GMS alapelvei</h2>
+      </div>
+      <ul class="principle-grid">
+        <li class="principle"><span class="principle__num">01</span>Több mint 50 éves tapasztalat az orvosesztétikai ágazatban</li>
+        <li class="principle"><span class="principle__num">02</span>Funkcionális hatóanyagok 99,7%-ban természetes és bio eredetű összetevőkből</li>
+        <li class="principle"><span class="principle__num">03</span>Biogazdálkodásból származó természetes hatóanyagok</li>
+        <li class="principle"><span class="principle__num">04</span>Célzott megoldások a megelőzésre, a védelemre és a kezelésre</li>
+        <li class="principle"><span class="principle__num">05</span>Professzionális, többfunkciós készítmények látható és mérhető eredményekkel</li>
+        <li class="principle"><span class="principle__num">06</span>Szalonkezelésekhez és otthoni bőrápoláshoz egyaránt</li>
+        <li class="principle"><span class="principle__num">07</span>Újrahasznosított csomagolások és környezettudatos gyártás</li>
+      </ul>
 
-      <div class="dual">
-        <article class="mini">
-          <h4>Tudomány és innováció</h4>
+      <div class="value-grid">
+        <article class="value-card">
+          <h3>Tudomány és innováció</h3>
           <p>A természet inspirációját a legmodernebb technológiákkal és szakmai tudással ötvözik, így születnek meg a hatékony formulák az esztétikai problémák kezelésére.</p>
         </article>
-        <article class="mini">
-          <h4>Harmónia a természettel</h4>
+        <article class="value-card">
+          <h3>Harmónia a természettel</h3>
           <p>A márka elkötelezett a környezet tiszteletében és a fenntarthatóságban: a természetes hatóanyagoktól az újrahasznosított csomagolásig.</p>
         </article>
       </div>
     </section>
 
-    <section class="cta" aria-label="Kapcsolatfelvétel">
-      <div class="cta-inner">
+    <section class="page-section in-salon" aria-labelledby="t-szalonban">
+      <div class="section-head">
+        <p class="section-kicker">A szalonban</p>
+        <h2 id="t-szalonban">GMS termékek, amelyekkel dolgozom</h2>
+        <p class="draft-text">A GMS szérumokat, ampullákat és savas peelingeket a kezelésekhez használom, az otthoni ápoláshoz pedig segítek kiválasztani a bőrének megfelelő terméket.</p>
+      </div>
+      <div class="photo-row">
+        <figure>
+          <img src="foto/web/gms-peelpro-gyumolcssavas-peeling-800.jpg" srcset="foto/web/gms-peelpro-gyumolcssavas-peeling-800.jpg 800w, foto/web/gms-peelpro-gyumolcssavas-peeling.jpg 1600w" sizes="(min-width: 860px) 560px, 100vw" width="800" height="600" alt="GMS PeelPRO savas peelingek: L30, MPKA és LGMP" loading="lazy">
+          <figcaption>PeelPRO savas peelingek</figcaption>
+        </figure>
+        <figure>
+          <img src="foto/web/gms-serumpro-ampullak.jpg" width="640" height="640" alt="GMS SerumPRO ampullák: Multi-V, Drain Plus, Total Age, Fosfatil-Lipo, Medium Hyal, Hydra+" loading="lazy">
+          <figcaption>SerumPRO ampullák</figcaption>
+        </figure>
+        <figure>
+          <img src="foto/web/kozmetikai-szalon-szolnok-termekpolc.jpg" width="640" height="480" alt="GMS termékek a szolnoki kozmetikai szalon polcán" loading="lazy">
+          <figcaption>GMS termékek a szalon polcán</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="page-section treatments" aria-labelledby="t-kezelesek">
+      <article class="treatment-card">
+        <div>
+          <p class="section-kicker">Kezelések</p>
+          <h2 id="t-kezelesek">Kezelések GMS termékekkel</h2>
+          <ul class="treatment-list">
+            <li>GMS arckezelés</li>
+            <li>GMS peptid alapú anti-aging (öregedésgátló) kezelés</li>
+            <li>GMS kezelés érzékeny bőrre</li>
+            <li>Gyümölcssavas arckezelés (LGMP dermoaktív peeling)</li>
+          </ul>
+        </div>
+        <div class="treatment-card__actions">
+          <a class="btn btn--brand" href="szolgaltatasok.html#hagyomanyos-arckezeles">A kezelésekről</a>
+          <a class="btn btn--outline" href="arlista.html#arckezelesek">Árak</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="cta-wrap" aria-label="Kapcsolatfelvétel">
+      <div class="cta">
         <p>Ha szeretné, hogy a kezelése során GMS termékekkel dolgozzak, jelezze időpontfoglaláskor.</p>
         <div class="cta-actions">
           <a class="btn" href="arlista.html#arckezelesek">Árlista</a>
@@ -178,63 +160,27 @@
       </div>
     </section>
   </main>
+
   <footer class="mini-footer">
     <div class="mini-footer__inner">
-      <a href="index.html#hero" class="mini-footer__logo" aria-label="Erős Krisztina Kozmetika – főoldal">Erős Krisztina<span>.</span> <small class="logo-al">Kozmetika</small></a>
+      <a href="index.html" class="mini-footer__logo" aria-label="Erős Krisztina Kozmetika – főoldal">Erős Krisztina<span>Kozmetika</span></a>
       <address>
         <span>5000 Szolnok, Mária utca 8.</span>
         <a href="tel:+36702359765">+36 70 235 9765</a>
-        <a href="mailto:krisztina.eros80@gmail.com">krisztina.eros80@gmail.com</a>
+        <a href="mailto:krisztinaeros80@gmail.com">krisztinaeros80@gmail.com</a>
       </address>
       <ul class="mini-footer__links">
+        <li><a href="https://www.facebook.com/vagheggiszolnok?locale=hu_HU" target="_blank" rel="noopener noreferrer">Facebook</a></li>
         <li><a href="impresszum.html">Impresszum</a></li>
         <li><a href="adatkezelesi-tajekoztato.html">Adatkezelési tájékoztató</a></li>
         <li><a href="#" data-cookie-settings>Süti beállítások</a></li>
       </ul>
-      <p class="mini-footer__copy">&copy; 2026 Erős Krisztina Kozmetika – Erős Krisztina e.v. Minden jog fenntartva.</p>
+      <p class="mini-footer__copy">&copy; 2026 Erős Krisztina Kozmetika. Minden jog fenntartva.</p>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var header = document.getElementById('header');
-      var toggle = document.querySelector('.nav-toggle');
-      var nav = document.getElementById('site-nav');
-
-      function onScroll() {
-        header.classList.toggle('is-scrolled', window.scrollY > 50);
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-
-      function setMenu(open) {
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Menü bezárása' : 'Menü megnyitása');
-        nav.classList.toggle('is-open', open);
-        document.body.style.overflow = open ? 'hidden' : '';
-      }
-
-      toggle.addEventListener('click', function () {
-        setMenu(toggle.getAttribute('aria-expanded') !== 'true');
-      });
-
-      nav.addEventListener('click', function (e) {
-        if (e.target.closest('a')) setMenu(false);
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-          setMenu(false);
-          toggle.focus();
-        }
-      });
-
-      window.matchMedia('(min-width:769px)').addEventListener('change', function () {
-        setMenu(false);
-      });
-    })();
-  </script>
-<script src="js/nav-dropdown.js?v=2" defer></script>
-<script src="js/cookie-consent.js?v=2" defer></script>
+  <script src="js/header.js?v=1" defer></script>
+  <script src="js/nav-dropdown.js?v=2" defer></script>
+  <script src="js/cookie-consent.js?v=2" defer></script>
 </body>
 </html>

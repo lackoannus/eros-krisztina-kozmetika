@@ -18,6 +18,11 @@
   --color-text-muted:     #7A6A70;
   --color-border:         #EBD9D6;
   --color-focus:          #6B4E5C;
+  --color-dark:           #1F1719; /* sötét sávok, lábléc */
+  --color-ink:            #2B2224; /* törzsszöveg az aloldalakon */
+  --color-ink-muted:      #67575A;
+  --color-line:           rgba(183, 110, 121, 0.18);
+  --color-brand-soft:     #F7E8EA; /* halvány rózsa kiemelő háttér */
 
   /* Tipográfia */
   --font-heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -49,6 +54,7 @@
   /* Egyéb */
   --radius-sm: 6px;
   --radius-md: 14px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
   --shadow-sm: 0 2px 8px rgba(107, 78, 92, 0.08);
   --shadow-md: 0 10px 30px rgba(107, 78, 92, 0.12);
@@ -587,8 +593,71 @@ p + p {
   text-underline-offset: 3px;
 }
 
-/* 7. Mobil optimalizálás és közös lábléc ---------------------------------- */
-/* A fejléc szabályai az oldalak saját <style> blokkja után is érvényesüljenek (nagyobb specificitás) */
+/* 7. Logó, mobil optimalizálás és közös lábléc ----------------------------- */
+/* Kétsoros logó: "Erős Krisztina" + "KOZMETIKA".
+   A fejléc szabályai az oldalak saját <style> blokkja után is érvényesüljenek (nagyobb specificitás) */
+html .site-header .logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+html .site-header .logo span {
+  margin-top: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.46em;
+  text-transform: uppercase;
+  color: var(--color-primary-light);
+}
+
+/* Képhelyőrző, amíg nincs saját fotó (a kép helyére kerül, a szülő méretét tölti ki) */
+.media-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  aspect-ratio: 4 / 3;
+  color: var(--color-primary);
+  background:
+    repeating-linear-gradient(45deg, rgba(183, 110, 121, 0.07) 0 14px, rgba(183, 110, 121, 0.02) 14px 28px),
+    var(--color-brand-soft);
+}
+
+.media-placeholder svg {
+  width: 52px;
+  height: 52px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.media-placeholder span {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Generált, még átnézendő szöveg: dőlt betűvel jelölve (átnézés után az osztály törölhető) */
+.draft-text,
+.draft-text * {
+  font-style: italic;
+}
+
 @media (max-width: 480px) {
   html .site-header .header-inner {
     padding: 1rem 1rem;
@@ -599,11 +668,13 @@ p + p {
   }
 
   html .site-header .logo {
-    padding: 0.5rem 0;
-    font-size: 1.15rem;
-    letter-spacing: 0.14em;
-    word-spacing: -0.15em;
-    white-space: nowrap;
+    padding: 0.35rem 0;
+    font-size: 1.22rem;
+  }
+
+  html .site-header .logo span {
+    font-size: 0.5rem;
+    letter-spacing: 0.4em;
   }
 
   /* Hero gombok: egymás alatt, azonos szélességben */
@@ -627,8 +698,7 @@ p + p {
 
 @media (max-width: 360px) {
   html .site-header .logo {
-    font-size: 1.02rem;
-    letter-spacing: 0.1em;
+    font-size: 1.1rem;
   }
 }
 
@@ -662,17 +732,24 @@ p + p {
 }
 
 .mini-footer__logo {
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
   padding: 0.5rem 0;
   font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
-  font-size: 1.35rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
   color: #fff;
 }
 
 .mini-footer__logo span {
-  color: var(--brand, #b76e79);
+  margin-top: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  letter-spacing: 0.46em;
+  text-transform: uppercase;
+  color: var(--color-primary-light);
 }
 
 .mini-footer address {
@@ -719,6 +796,11 @@ p + p {
     padding-inline: 2rem;
   }
 
+  .mini-footer__logo {
+    align-items: flex-start;
+    justify-self: start;
+  }
+
   .mini-footer__links {
     justify-content: flex-end;
   }
@@ -756,17 +838,4 @@ p + p {
     flex: 1 1 100%;
     text-align: center;
   }
-}
-
-/* Hosszabb név (Erős Krisztina Kozmetika): a „Kozmetika” kisebben, a név alatt,
-   így a logó ugyanolyan széles marad, mint a régi „GMS. Kozmetika”. */
-.logo-al { font-size: 0.5em; letter-spacing: 0.42em; }
-@media (min-width: 481px) {
-  .site-header .logo-al { display: block; margin-top: 0.15em; }
-}
-@media (min-width: 481px) {
-  html .site-header .logo { white-space: nowrap; flex-shrink: 0; }
-}
-@media (min-width: 769px) and (max-width: 1150px) {
-  html .site-header .logo { font-size: 1.2rem; letter-spacing: 0.2em; margin-right: 1.5rem; }
 }
