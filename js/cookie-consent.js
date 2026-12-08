@@ -160,7 +160,7 @@
     var p = el('p', 'cc-desc');
     p.appendChild(document.createTextNode(
       'A működéshez szükséges sütik mindig aktívak. Az „Elfogadom” gombbal a Google Analytics és a Google Térkép ' +
-      'használatához is hozzájárul; a döntést az oldal alján bármikor módosíthatja. '
+      'használatához is hozzájárulsz; a döntést az oldal alján bármikor módosíthatod. '
     ));
     var link = el('a', 'cc-link', 'Adatkezelési tájékoztató');
     link.href = CONFIG.privacyUrl;
