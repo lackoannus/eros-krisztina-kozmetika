@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GMS Kozmetika – alap stíluslap
+   Erős Krisztina Kozmetika – alap stíluslap
    Mobile-first. Tartalom: 1. Változók  2. Reset  3. Alapok  4. Segédosztályok
    ========================================================================== */
 
@@ -756,4 +756,17 @@ p + p {
     flex: 1 1 100%;
     text-align: center;
   }
+}
+
+/* Hosszabb név (Erős Krisztina Kozmetika): a „Kozmetika” kisebben, a név alatt,
+   így a logó ugyanolyan széles marad, mint a régi „GMS. Kozmetika”. */
+.logo-al { font-size: 0.5em; letter-spacing: 0.42em; }
+@media (min-width: 481px) {
+  .site-header .logo-al { display: block; margin-top: 0.15em; }
+}
+@media (min-width: 481px) {
+  html .site-header .logo { white-space: nowrap; flex-shrink: 0; }
+}
+@media (min-width: 769px) and (max-width: 1150px) {
+  html .site-header .logo { font-size: 1.2rem; letter-spacing: 0.2em; margin-right: 1.5rem; }
 }
